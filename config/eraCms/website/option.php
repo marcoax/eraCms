@@ -20,6 +20,8 @@ return [
     'navigation' => [
         // Pages whose menu entry stands out as a call to action.
         'featured_page_ids' => [28],
+        // Show the "Site" and "Support" link columns in the footer.
+        'footer_menus' => true,
     ],
     // PHP date format of the dates shown on the site (news, courses).
     'date_format' => 'd.m.Y',

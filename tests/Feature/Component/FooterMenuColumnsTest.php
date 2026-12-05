@@ -42,6 +42,19 @@ class FooterMenuColumnsTest extends TestCase
     }
 
     #[Test]
+    public function no_column_is_rendered_when_footer_menus_are_switched_off(): void
+    {
+        config(['eraCms.website.option.navigation.footer_menus' => false]);
+        Article::factory()->create(['title' => 'About us', 'menu_title' => null, 'top_menu' => 1, 'footer_menu' => 0]);
+        Article::factory()->create(['title' => 'Shipping', 'menu_title' => null, 'top_menu' => 0, 'footer_menu' => 1]);
+
+        $this->blade('<x-website.partials.footer />')
+            ->assertDontSee('footer-menus', false)
+            ->assertDontSee('About us')
+            ->assertDontSee('Shipping');
+    }
+
+    #[Test]
     public function a_footer_link_goes_where_the_navbar_link_goes(): void
     {
         Article::factory()->create(['title' => 'Partner', 'menu_title' => null, 'top_menu' => 1, 'link' => 'https://partner.example.com']);

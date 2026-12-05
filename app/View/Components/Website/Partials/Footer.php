@@ -14,7 +14,7 @@ class Footer extends Component
     /**
      * The link columns managed from the admin, without the empty ones:
      * "site" lists the navbar pages (`ArticleBuilder::menuItems()`), "support"
-     * the `footer_menu` ones.
+     * the `footer_menu` ones. None when `navigation.footer_menus` is off.
      *
      * @var list<array{key: string, title: string, pages: Collection<int, Article>}>
      */
@@ -39,6 +39,10 @@ class Footer extends Component
      */
     private function menuColumns(): array
     {
+        if (! config('eraCms.website.option.navigation.footer_menus', true)) {
+            return [];
+        }
+
         $columns = [
             ['key' => 'site', 'title' => trans('website.footer.site'), 'pages' => Article::menuItems()->get()],
             ['key' => 'support', 'title' => trans('website.footer.support'), 'pages' => Article::publishedTranslated()->footerMenu()->orderBy('sort')->get()],
