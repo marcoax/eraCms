@@ -19,7 +19,7 @@ Laravel CMS with a Vue 3 frontend and Domain-Driven Design. Application namespac
 
 ## Documentation
 
-All repository documentation is written in English, tersely, regardless of conversation language.
+All repository documentation, issues, pull requests and commit messages are written in English, tersely, regardless of conversation language.
 
 ## Agent skills
 
