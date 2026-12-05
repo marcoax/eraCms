@@ -1,0 +1,47 @@
+        '{{ section }}' => [
+            'model' => '{{ entity }}',
+            'title' => {{ title }},
+            'icon' => 'folder',
+            'section' => '{{ group }}',
+            'menu' => [
+                'home' => true,
+                'top-bar' => [
+                    'show' => true,
+                    'action' => ['add'],
+                ],
+            ],
+
+            'roles' => {{ roles }},
+            'actions' => [
+                'edit' => 1,
+                'delete' => 1,
+                'create' => 1,
+                'copy' => 0,
+                'export' => 0,
+                'preview' => 0,
+                'view' => 0,
+                'selectable' => 0,
+            ],
+
+            'field' => [
+                'id',
+{{ listColumns }}                'is_active' => ['type' => 'boolean', 'field' => 'is_active', 'orderable' => true, 'editable' => true],
+            ],
+            'field_searchable' => [
+{{ searchFields }}                'is_active' => [
+                    'label' => 'is_active',
+                    'type' => 'select',
+                    'field' => 'is_active',
+                    'mode' => 'strict',
+                    'select_data' => [0 => 'btn_no', 1 => 'btn_yes'],
+                    'cssClass' => '',
+                ],
+            ],{{ withRelation }}
+
+            'orderBy' => '{{ orderBy }}',
+            'orderType' => '{{ orderType }}',
+
+            'showMedia' => 0,
+            'showSeo' => 0,
+            'showBlock' => 0,
+        ],

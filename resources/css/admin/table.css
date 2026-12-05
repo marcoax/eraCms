@@ -1,0 +1,318 @@
+@layer components {
+    .table-container {
+        @apply min-w-0 overflow-hidden rounded-lg border bg-card;
+    }
+
+    .table-responsive {
+        @apply w-full overflow-x-auto;
+    }
+
+    .table,
+    .admin-table {
+        @apply w-full border-collapse bg-card text-foreground;
+    }
+
+    :is(.table, .admin-table) :is(th, td) {
+        @apply p-3 align-middle;
+    }
+
+    :is(.table, .admin-table) th {
+        @apply font-normal;
+    }
+
+    .admin-table {
+        @apply text-start;
+    }
+
+    .admin-table :is(th, td) {
+        @apply px-2 py-1.5 first:pl-4 last:pr-4;
+    }
+
+    /* Without a selection checkbox the desktop-hidden summary is the row's first cell: the next one takes its gutter. */
+    .admin-table .list-mobile-summary:first-child + td {
+        @apply md:pl-4;
+    }
+
+    /* The header stays on the card: `--muted` is almost the page background, so a muted header blends into the page. */
+    .admin-table thead {
+        @apply border-b bg-card text-muted-foreground;
+    }
+
+    .admin-table th {
+        @apply h-[40px] text-[11px] leading-tight font-medium tracking-[0.04em] uppercase;
+    }
+
+    .admin-table tbody > tr {
+        @apply border-b last:border-b-0;
+    }
+
+    .admin-table td {
+        @apply h-[52px] break-words;
+    }
+
+    .admin-table tbody > tr:hover {
+        @apply bg-muted;
+    }
+
+    .admin-table td[data-list-column='id'] {
+        @apply font-mono text-[13px] text-muted-foreground;
+    }
+
+    .admin-table .table-row-group {
+        @apply h-auto bg-muted py-2 text-start text-[13px] font-medium;
+    }
+
+    .table-list {
+        @apply text-[0.8rem];
+    }
+
+    .table-list th {
+        @apply text-base font-medium;
+    }
+
+    .table-list tbody {
+        @apply border-t border-border;
+    }
+
+    .table-list .form-check {
+        @apply justify-center;
+    }
+
+    .table-list .form-check-input {
+        @apply size-[20px];
+    }
+
+    :is(.table, .admin-table) :is(.form-control, .form-select) {
+        @apply min-w-[6rem] max-w-full;
+    }
+
+    .admin-table :is(.form-control, .form-select) {
+        @apply h-[32px] min-w-[3.5rem] px-2 py-0 text-[13px];
+    }
+
+    .list-switch:focus-visible,
+    .list-page-link:focus-visible {
+        @apply rounded-sm outline-2 outline-offset-2 outline-ring;
+    }
+
+    .admin-table .selectable-column {
+        @apply w-px;
+    }
+
+    .admin-table .selectable-column .form-check {
+        @apply justify-center;
+    }
+
+    /* A list wider than the page scrolls inside its card; the actions column stays pinned on the right. */
+    .list-actions {
+        @apply w-px whitespace-nowrap md:sticky md:right-0 md:bg-card;
+    }
+
+    .admin-table tbody > tr:hover > .list-actions {
+        @apply md:bg-muted;
+    }
+
+    /* Touch input (`any-pointer-coarse`) gets 44px targets at every width, a mouse keeps the compact desktop size. */
+    .list-actions .btn {
+        @apply size-[32px] any-pointer-coarse:size-[44px] min-w-0 rounded-md border-transparent bg-transparent p-0 text-[14px] tracking-normal text-muted-foreground;
+    }
+
+    .list-actions .btn:is(:hover, :active) {
+        @apply border-transparent bg-accent text-accent-foreground;
+    }
+
+    .list-actions .btn-outline-danger {
+        @apply text-destructive;
+    }
+
+    /* the tinted accent hover would leave red text under 4.5:1: fill it as the confirmation does */
+    .list-actions .btn-outline-danger:is(:hover, :active) {
+        @apply text-destructive-foreground;
+        background-color: var(--btn-hover);
+        border-color: var(--btn-hover);
+    }
+
+    .admin-table .color {
+        @apply size-[32px] rounded-sm shadow-sm;
+    }
+
+    .admin-table .flag {
+        @apply h-[32px] rounded-sm;
+    }
+
+    .admin-table .img-thumb {
+        @apply mx-auto size-[36px] max-w-none rounded-sm object-cover;
+    }
+
+    /* Read-only status of a boolean column the section does not let the operator edit. */
+    .bool-status {
+        @apply inline-flex items-center rounded-full align-middle;
+    }
+
+    .bool-on,
+    .bool-off {
+        @apply inline-flex min-h-[2em] min-w-[2em] items-center justify-center gap-1 rounded-full px-2;
+    }
+
+    .bool-on {
+        @apply bg-success-soft text-success-foreground;
+    }
+
+    .bool-off {
+        @apply bg-destructive text-destructive-foreground;
+    }
+
+    /* Switch for an editable boolean: the button keeps a 44px target on touch, the track and thumb are drawn inside it. */
+    .list-switch {
+        @apply relative inline-flex h-[32px] w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-full align-middle max-md:h-[44px] max-md:w-[52px] any-pointer-coarse:h-[44px] any-pointer-coarse:w-[52px];
+    }
+
+    .list-switch::before {
+        content: '';
+        @apply h-[20px] w-[36px] rounded-full bg-muted-foreground/80 transition-colors max-md:h-[24px] max-md:w-[40px] any-pointer-coarse:h-[24px] any-pointer-coarse:w-[40px];
+    }
+
+    /* Off track at least 3:1 against the card in both themes. */
+    .dark .list-switch::before {
+        @apply bg-muted-foreground;
+    }
+
+    .list-switch::after {
+        content: '';
+        @apply absolute top-1/2 left-[calc(50%-16px)] size-[16px] -translate-y-1/2 rounded-full bg-card shadow-sm transition-transform max-md:left-[calc(50%-18px)] max-md:size-[20px] any-pointer-coarse:left-[calc(50%-18px)] any-pointer-coarse:size-[20px];
+    }
+
+    .list-switch[aria-checked='true']::before {
+        @apply bg-primary;
+    }
+
+    .list-switch[aria-checked='true']::after {
+        @apply translate-x-[16px];
+    }
+
+    .list-switch[data-pending='true'] {
+        @apply cursor-wait opacity-65;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .list-switch::before,
+        .list-switch::after {
+            @apply transition-none;
+        }
+    }
+
+    .list-count {
+        @apply rounded-full bg-foreground/10 px-2.5 py-0.5 font-mono text-[13px] font-semibold text-foreground dark:bg-foreground/25 dark:ring-1 dark:ring-foreground/20;
+    }
+
+    .list-bulk-bar {
+        @apply sticky bottom-6 z-20 mx-auto mt-4 w-fit items-center gap-3 rounded-xl bg-foreground py-1.5 pr-1.5 pl-4 font-medium whitespace-nowrap text-background shadow-lg;
+    }
+
+    .list-bulk-bar:not([hidden]) {
+        @apply flex;
+    }
+
+    .list-bulk-bar .btn {
+        @apply h-[34px] font-medium tracking-normal normal-case max-md:size-[44px] max-md:px-0 any-pointer-coarse:h-[44px];
+    }
+
+    .list-page-link {
+        @apply inline-flex size-[32px] items-center justify-center rounded-md text-foreground hover:bg-muted max-md:size-[44px] any-pointer-coarse:size-[44px];
+    }
+
+    .list-page-link[aria-current='page'] {
+        @apply bg-accent font-medium text-primary;
+    }
+
+    .list-page-link[aria-disabled='true'] {
+        @apply pointer-events-none opacity-40;
+    }
+
+    .admin-table .list-mobile-summary {
+        @apply hidden;
+    }
+
+    /*
+     * Below 768px every row becomes a card: the summary (thumbnail, title, meta line) on top, then the
+     * columns whose mobile role is `control` with their label, then the actions. Every other column is hidden.
+     */
+    @media (width < 48rem) {
+        .table-container .table-responsive {
+            @apply overflow-visible;
+        }
+
+        .admin-table,
+        .admin-table tbody {
+            @apply block;
+        }
+
+        /* The sort chips above the table replace the column headers. */
+        .admin-table thead {
+            @apply hidden;
+        }
+
+        .admin-table tbody > tr {
+            @apply flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2;
+        }
+
+        .admin-table tbody > tr:hover {
+            @apply bg-transparent;
+        }
+
+        /* `!` beats the width utilities a column may carry in its config `class`. */
+        .admin-table tbody td {
+            @apply h-auto w-auto! min-w-0 p-0;
+        }
+
+        .admin-table tbody td[data-list-mobile]:not([data-list-mobile='control']) {
+            @apply hidden;
+        }
+
+        .admin-table tbody td.list-mobile-summary {
+            @apply flex min-h-[52px] flex-[1_1_70%] items-center gap-3;
+        }
+
+        .admin-table .list-mobile-media .img-thumb {
+            @apply size-[52px] rounded-lg;
+        }
+
+        .admin-table tbody td[data-list-mobile='control'] {
+            @apply inline-flex items-center gap-1 text-[13px];
+        }
+
+        .admin-table tbody td[data-list-mobile='control']::before {
+            content: attr(data-list-label);
+            @apply font-sans text-[12px] text-muted-foreground;
+        }
+
+        .admin-table tbody td[data-list-mobile='control'] :is(.form-control, .form-select) {
+            @apply h-[44px] w-24;
+        }
+
+        /* The whole cell selects the row: the empty label stretches over it. */
+        .admin-table tbody td.selectable-column {
+            @apply relative flex size-[44px] shrink-0 items-center justify-center;
+        }
+
+        .admin-table tbody td.selectable-column .form-check-label {
+            @apply absolute inset-0;
+        }
+
+        .admin-table tbody td.selectable-column .form-check-input {
+            @apply size-[20px];
+        }
+
+        .admin-table tbody td.list-actions {
+            @apply ml-auto flex;
+        }
+
+        .admin-table tbody td.table-row-group {
+            @apply flex-1 py-2;
+        }
+
+        .list-actions .btn {
+            @apply size-[44px];
+        }
+    }
+}

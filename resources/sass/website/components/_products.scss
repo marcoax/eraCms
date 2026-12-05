@@ -1,0 +1,67 @@
+.products {
+  &__card {
+    &:hover {
+      img {
+        opacity: 0.8;
+      }
+    }
+    &-on-sale {
+      position: absolute;
+      top: 20px;
+      right: 0;
+      padding: 0.25rem 0.5rem;
+      color: white;
+      z-index: 1000;
+      background-color: #08a643;
+      border:0 solid #08a643;
+
+      &::before, &::after {
+        content: "";
+        position: absolute;
+        display: block;
+        right: 100%;
+        top: 0;
+      }
+
+      &::before {
+
+        height: 0;
+        border-top: 1em solid;
+        border-top-color: inherit;
+        border-bottom: 1em solid;
+        border-bottom-color: inherit;
+        border-left: 1em solid transparent;
+
+      }
+    }
+
+
+    .btn {
+      padding: 0.2rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .card-title {
+      font-weight: 500;
+      font-size: 1rem;
+      margin: 0;
+      color: $color-6;
+    }
+
+    .card-code {
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-price {
+      font-size: 1.25rem;
+      color: #0a0a0a;
+      margin: 0.4rem 0;
+
+      &-final {
+        margin-left: 0.25rem;
+        font-weight: bold;
+      }
+    }
+  }
+}

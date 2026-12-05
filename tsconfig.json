@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+    "noImplicitAny": false,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "preserve",
+    "allowJs": true,
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+
+    "paths": {
+      "@/*": ["./resources/js/*"],
+      "@js/*": ["./resources/js/assets/*"],
+      "@components/*": ["./resources/js/components/*"],
+      "@composable/*": ["./resources/js/composable/*"],
+      "@types/*": ["./resources/js/components/types/*"],
+      "@website/*": ["./resources/js/components/website/*"]
+    }
+  },
+  "exclude": ["node_modules"],
+  "references": [{ "path": "./tsconfig.node.json" }],
+  "include": [
+    "./resources/**/*.ts",
+    "./resources//**/*.d.ts",
+    "./resources/**/*.tsx",
+    "./resources//**/*.vue"
+  ]
+}

@@ -1,0 +1,39 @@
+@layer components {
+    .alert {
+        @apply relative mb-4 rounded-md border border-transparent p-4;
+    }
+
+    .alert-heading {
+        @apply text-inherit;
+    }
+
+    .alert-dismissible {
+        @apply pr-12;
+    }
+
+    .alert-dismissible .btn-close {
+        @apply absolute top-0 right-0 z-2 box-content px-4 py-5;
+    }
+
+    .alert-success {
+        --alert-color: var(--success);
+    }
+
+    .alert-danger {
+        --alert-color: var(--destructive);
+    }
+
+    .alert-warning {
+        --alert-color: var(--warning);
+    }
+
+    .alert-info {
+        --alert-color: var(--info);
+    }
+
+    :is(.alert-success, .alert-danger, .alert-warning, .alert-info) {
+        color: color-mix(in srgb, var(--alert-color) 40%, var(--foreground));
+        background-color: color-mix(in srgb, var(--alert-color) 20%, var(--card));
+        border-color: color-mix(in srgb, var(--alert-color) 40%, var(--card));
+    }
+}

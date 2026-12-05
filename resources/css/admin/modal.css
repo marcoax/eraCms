@@ -1,0 +1,87 @@
+@layer components {
+    .modal,
+    .modal-backdrop,
+    .vue-modal-backdrop {
+        @apply fixed inset-0 z-[20000] bg-overlay;
+    }
+
+    .modal {
+        @apply overflow-y-auto p-8;
+    }
+
+    /* Below 768px the Vue modal is a bottom sheet; from 768px a dialog near the top. */
+    .vue-modal-backdrop {
+        @apply flex items-end justify-center md:items-start md:p-8 md:pt-16;
+    }
+
+    .modal-dialog {
+        @apply fixed top-8 left-1/2 z-[20001] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 max-h-[calc(100dvh-4rem)] overflow-y-auto;
+    }
+
+    .modal-content,
+    .vue-modal {
+        @apply flex flex-col rounded-lg border bg-card text-card-foreground shadow-modal;
+    }
+
+    .vue-modal {
+        @apply relative max-h-[90dvh] w-full max-w-full overflow-hidden rounded-t-[16px] rounded-b-none border-b-0 border-input md:max-h-full md:w-[98%] md:rounded-xl md:border-b;
+    }
+
+    .vue-modal.modal-md {
+        @apply md:max-w-[720px];
+    }
+
+    .vue-modal-handle {
+        @apply mx-auto mt-2 h-[5px] w-[40px] shrink-0 rounded-full bg-border md:hidden;
+    }
+
+    .modal-header,
+    .vue-modal-header {
+        @apply flex min-h-12 items-center justify-between gap-4 rounded-t-lg bg-accent px-4 py-2 text-accent-foreground;
+    }
+
+    .vue-modal-header {
+        @apply min-h-[56px] shrink-0 rounded-none border-b bg-card py-2 pr-28 pl-5 text-foreground md:pr-24;
+    }
+
+    .modal-title {
+        @apply m-0 text-lg text-accent-foreground;
+    }
+
+    .vue-modal-header-caption {
+        @apply m-0 truncate text-[17px] font-semibold text-foreground;
+    }
+
+    .modal-body {
+        @apply p-4;
+    }
+
+    .vue-modal-body {
+        @apply min-h-0 flex-1 overflow-y-auto p-5;
+    }
+
+    .modal-footer {
+        @apply p-4;
+    }
+
+    .vue-modal-footer {
+        @apply shrink-0 border-t bg-muted px-5 py-3;
+    }
+
+    .modal-header .btn-close {
+        @apply inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-accent-foreground opacity-100 hover:bg-accent-foreground/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-foreground;
+    }
+
+    .vue-modal-close,
+    .vue-modal-enlarge {
+        @apply absolute top-[18px] inline-flex size-[44px] shrink-0 cursor-pointer items-center justify-center rounded-md text-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:top-[10px] md:size-[36px];
+    }
+
+    .vue-modal-close {
+        @apply right-[8px] md:right-[12px];
+    }
+
+    .vue-modal-enlarge {
+        @apply right-[56px] md:right-[52px];
+    }
+}

@@ -1,0 +1,145 @@
+.page-hero {
+  background-size: cover;
+  height: calc(100vh - 110px);
+
+  color: white;
+  padding:0;
+  position: relative;
+  overflow-x: hidden;
+  @media all and (device-width: 768px) and (device-height: 1024px) and (orientation:landscape){
+    height: 649px;
+  }
+@media (max-width: 768px) { 
+    height: calc(100vh - 300px)
+  }
+
+  &-caption {
+    position:absolute;
+    padding-left: 5rem;
+    color: $color-5;
+    font-family: $font-family-title;
+ @media (min-width: 1024px) { /* lg breakpoint */
+      display: block;
+    }
+    p.h1 {
+      display: block;
+      color: $color-5;
+      font-size: 1.5rem;
+      margin: 0.5em 0;
+      font-weight: 600;
+     @media (min-width: 1024px) { /* lg breakpoint */
+          font-size: 3rem;
+        }
+    }
+    a {
+      font-size: 2rem;
+      font-weight: 700;
+      z-index: 10;
+    }
+  }
+}
+
+.scroll_down {
+  position: absolute;
+  color: #fff;
+  text-transform: lowercase;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  font-size: 16px;
+  padding-bottom: 80px;
+  cursor: pointer;
+  padding-left: 20px;
+  padding-right: 20px;
+  font-family: $font-family-text;
+  display: none;
+  @media (min-width: 1024px) { /* lg breakpoint */
+    display: block;
+  }
+  &:before {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 65px;
+    bottom: 0;
+    left: 50%;
+    background-color: rgba(255,255,255,0.7);
+    transform: translateX(-50%);
+    animation-name: header-line;
+    animation-duration: 4s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+}
+
+
+@-webkit-keyframes header-line {
+  0% {
+    -webkit-transform-origin: center top;
+    transform-origin: center top;
+    -webkit-transform: scaleY(0);
+    transform: scaleY(0)
+  }
+
+  24% {
+    -webkit-transform-origin: center top;
+    transform-origin: center top
+  }
+
+  25% {
+    -webkit-transform: scaleY(1);
+    transform: scaleY(1);
+    -webkit-transform-origin: center bottom;
+    transform-origin: center bottom
+  }
+
+  50% {
+    -webkit-transform: scaleY(0);
+    transform: scaleY(0);
+    -webkit-transform-origin: center bottom;
+    transform-origin: center bottom
+  }
+
+  100% {
+    -webkit-transform: scaleY(0);
+    transform: scaleY(0);
+    -webkit-transform-origin: center bottom;
+    transform-origin: center bottom
+  }
+}
+
+@keyframes header-line {
+  0% {
+    -webkit-transform-origin: center top;
+    transform-origin: center top;
+    -webkit-transform: scaleY(0);
+    transform: scaleY(0)
+  }
+
+  24% {
+    -webkit-transform-origin: center top;
+    transform-origin: center top
+  }
+
+  25% {
+    -webkit-transform: scaleY(1);
+    transform: scaleY(1);
+    -webkit-transform-origin: center bottom;
+    transform-origin: center bottom
+  }
+
+  50% {
+    -webkit-transform: scaleY(0);
+    transform: scaleY(0);
+    -webkit-transform-origin: center bottom;
+    transform-origin: center bottom
+  }
+
+  100% {
+    -webkit-transform: scaleY(0);
+    transform: scaleY(0);
+    -webkit-transform-origin: center bottom;
+    transform-origin: center bottom
+  }
+}

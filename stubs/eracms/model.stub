@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Models;
+
+{{ imports }}
+
+{{ docblock }}#[UseFactory({{ entity }}Factory::class)]
+#[UseEloquentBuilder({{ builder }}::class)]
+class {{ entity }} extends Model implements HasFieldSpec
+{
+    /** @use HasFactory<{{ entity }}Factory> */
+    use HasFactory;{{ traits }}
+
+    protected $fillable = [
+{{ fillable }}
+    ];
+
+    /**
+     * @var array<string, array<string, mixed>>
+     */
+    protected array $fieldspec = [];
+
+    protected function casts(): array
+    {
+        return [
+{{ casts }}
+        ];
+    }
+{{ relations }}
+    public function getFieldSpec(): array
+    {
+        return new DataTypeFactory(fieldspec: $this->fieldspec)
+            ->addId()
+{{ fieldspec }}
+            ->add('is_active', new CheckBoxObject()->setOptions(['default_value' => 1]))
+            ->get();
+    }
+}

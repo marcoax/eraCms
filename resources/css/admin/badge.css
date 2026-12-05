@@ -1,0 +1,5 @@
+@layer components {
+    .badge {
+        @apply inline-block rounded-full px-[0.65em] py-[0.35em] text-center align-baseline text-[0.75em] leading-none font-bold whitespace-nowrap text-primary-foreground empty:hidden;
+    }
+}

@@ -1,0 +1,29 @@
+
+.orders-resume {
+   td,th {
+    font-size: 0.98rem;
+    vertical-align: middle;
+     &.paid{
+       border-left:1rem solid $success;
+     }
+     &.unpaid{
+       border-left:1rem solid $warning;
+     }
+  }
+
+   @include media-breakpoint-up(md) {
+     td , th {
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+  }
+  ul{
+    margin-bottom: 0px;
+  }
+}
+
+
+
+
+
+

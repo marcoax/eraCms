@@ -1,0 +1,47 @@
+/* Combinations tab of the product edit page: variant table, cards below 768px like the lists. */
+@layer components {
+    .variant-list {
+        @apply min-w-0 overflow-x-auto rounded-lg border border-input bg-card max-md:overflow-visible max-md:border-0 max-md:bg-transparent;
+    }
+
+    .variant-table th {
+        @apply text-start;
+    }
+
+    .variant-table tbody > tr {
+        @apply border-input;
+    }
+
+    .variant-table tbody .form-control {
+        @apply w-32 max-md:h-[44px] max-md:w-full max-md:text-base any-pointer-coarse:h-[44px];
+    }
+
+    /* Overrides the `.admin-table` mobile rows (table.css): every field stays visible. */
+    @media (width < 48rem) {
+        .variant-table,
+        .variant-table tbody {
+            @apply flex flex-col gap-3 bg-transparent;
+        }
+
+        .variant-table tbody > tr {
+            @apply grid grid-cols-2 items-end gap-3 rounded-lg border bg-card p-3 last:border-b;
+        }
+
+        .variant-table tbody > tr:hover {
+            @apply bg-card;
+        }
+
+        /* `!` beats the `first:pl-4 last:pr-4` cell padding of `.admin-table`. */
+        .variant-table tbody td {
+            @apply p-0!;
+        }
+
+        .variant-table tbody td:first-child {
+            @apply col-span-2;
+        }
+
+        .variant-table .list-actions .btn {
+            @apply size-[44px];
+        }
+    }
+}

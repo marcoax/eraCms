@@ -1,0 +1,95 @@
+
+@import "config/variables";
+
+/*
+ |--------------------------------------------------------------------------
+ | Bootstrap 5
+ |--------------------------------------------------------------------------
+
+@import "~bootstrap/scss/functions";
+@import "vendor/bootstrap/variables"; //  custom variables
+@import "~bootstrap/scss/variables";
+@import "~bootstrap/scss/bootstrap.scss";
+*/
+
+
+/*
+ |--------------------------------------------------------------------------
+ | Website
+ |--------------------------------------------------------------------------
+*/
+
+// Helpers
+//@import "helper/mixins";
+//@import "helper/functions";
+//@import "helper/keyframes";
+
+// Vendor override
+/*
+@import "vendor/bootstrap/reboot";
+@import "vendor/bootstrap/buttons";
+@import "vendor/bootstrap/forms";
+@import "vendor/bootstrap/dropdown";
+@import "vendor/bootstrap/typography";
+@import "vendor/bootstrap/navbar";
+@import "vendor/bootstrap/tables";
+*/
+
+
+@import "vendor/fancybox/fancybox";
+@import "vendor/font-awesome/font-awesome";
+@import "vendor/filepond/filepond";
+
+// Components
+/*
+@import "components/common";
+@import "components/breadcrumbs";
+
+@import "components/document";
+@import "components/banners";
+
+@import "components/cookie-notice";
+@import "components/blocks";
+@import "components/modal";
+
+
+@import "components/map";
+@import "components/footer";
+@import "components/page_sharer";
+
+@import "components/media";
+
+@import "components/thumbnail";
+
+@import "components/category";
+@import "components/counter";
+
+@import "components/grid-switch";
+
+
+
+@import "components/news";
+@import "components/products";
+@import "components/reserved_dashboard";
+@import "components/video";
+
+/
+ */
+@import "components/header";
+@import "components/map";
+@import "components/page-hero";
+@import "components/modal";
+@import "components/slider";
+@import "components/ken-burns";
+@import "components/products";
+@import "components/masonry";
+@import "components/social_login";
+@import "components/products";
+@import "components/shopping-cart";
+@import "components/cart_stepper";
+@import "components/payment_method";
+@import "components/cookie-notice";
+@import "components/parallax-banner";
+@import "components/thumbnail";
+
+

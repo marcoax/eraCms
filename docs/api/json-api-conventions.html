@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON:API conventions — eraCms User API V1</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1b1f24; --muted: #5b6672; --line: #e2e6ea;
+    --accent: #0b5fff; --accent-soft: #eef3ff; --warn-bg: #fff8e6; --warn-line: #e0b44a;
+    --code-bg: #f5f7f9; --derivable: #0a7c4a; --judgment: #a2560c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14181d; --fg: #e6eaef; --muted: #98a3b0; --line: #2b323a;
+      --accent: #7aa7ff; --accent-soft: #1b2433; --warn-bg: #2a2415; --warn-line: #7d6423;
+      --code-bg: #1c2229; --derivable: #57c48d; --judgment: #e0a35c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2.5rem 1.25rem 6rem; background: var(--bg); color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 62rem; margin: 0 auto; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .35rem; letter-spacing: -.02em; }
+  .lede { color: var(--muted); margin: 0 0 2.5rem; font-size: 1.02rem; }
+  h2 {
+    font-size: 1.28rem; margin: 3rem 0 .9rem; padding-bottom: .45rem;
+    border-bottom: 2px solid var(--line); letter-spacing: -.01em;
+  }
+  h3 { font-size: 1.02rem; margin: 1.9rem 0 .5rem; }
+  p, li { margin: .5rem 0; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { background: var(--code-bg); padding: .12em .38em; border-radius: 3px; font-size: .89em; }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: .86rem; line-height: 1.55;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+  th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; background: var(--accent-soft); white-space: nowrap; }
+  td:first-child { white-space: nowrap; font-family: ui-monospace, Menlo, monospace; font-size: .88em; }
+  .tag { font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+  .tag.d { color: var(--derivable); }
+  .tag.j { color: var(--judgment); }
+  .note {
+    background: var(--warn-bg); border-left: 3px solid var(--warn-line);
+    padding: .85rem 1rem; margin: 1.2rem 0; border-radius: 0 5px 5px 0; font-size: .95rem;
+  }
+  .note strong { display: block; margin-bottom: .2rem; }
+  .meta { color: var(--muted); font-size: .88rem; }
+  ol.checklist { padding-left: 1.3rem; }
+  ol.checklist li { margin: .75rem 0; }
+  a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0; }
+  @media print { body { padding: 0; } .note { border-left-color: #999; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>JSON:API conventions — User API V1</h1>
+<p class="lede">
+  Deterministic rules for exposing an eraCms model through <code>/api/v1/</code> without copying an
+  existing resource blind. Every rule is either <span class="tag d">derivable</span> — inspect the code
+  and apply it — or <span class="tag j">judgment</span> — show the candidates, ask, record the answer.
+  A rule with no category is incomplete.
+</p>
+
+<div class="note">
+  <strong>This document is binding.</strong>
+  A code review cites these rules by number: a rule broken by a diff is a blocking finding, a preference
+  not written here is an observation. To deviate, add the deviation to section 9 with its reason.
+  <span class="meta">Scope: the User API (<code>App\eraCms\Api\User\V1</code>, <code>routes/api/user.php</code>) only — resources serving the Vue
+  frontend stay plain <code>JsonResource</code>. Verified against Laravel 13, JSON:API 1.1,
+  locales <code>en</code> / <code>it</code>.</span>
+</div>
+
+<h2>1 · Identity and type</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>ID</th><th>Rule</th><th>Category</th></tr></thead>
+  <tbody>
+    <tr><td>R01</td><td>Create <code>{Model}Resource extends JsonApiResource</code>. Do not define <code>toType()</code>: Laravel derives <code>type</code> from the resource basename, snake-cased and pluralised.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R02</td><td>Use the Eloquent primary key as <code>data.id</code>, always as a string. Never place <code>id</code> or <code>type</code> inside <code>attributes</code>.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R03</td><td>Content types resolve by numeric primary key: apply the public scope first, then <code>findOrFail($id)</code>. Do not move public semantics into <code>resolveRouteBinding()</code> on the shared model. Lookup/service endpoints may resolve by natural key (slug, ISO code) — the only exception.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R03b</td><td>Type-hint the parameter as <code>int</code> <strong>and</strong> constrain the route to digits. One without the other is a regression: with the hint alone a non-numeric segment reaches PHP as a <code>TypeError</code>, so <code>/api/v1/projects/abc</code> answers <strong>500</strong> instead of 404.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R04</td><td>Ask whether the slug should be exposed as an attribute. Never use it as identity when it is translated, nullable, or lacks a unique constraint.</td><td><span class="tag j">judgment</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>Namespace invariant.</strong> <code>id</code>, <code>type</code>, attributes and relationships
+share one namespace: nothing may be called <code>id</code> or <code>type</code>, and an attribute and a
+relationship may not share a name.</p>
+
+<h2>2 · Attributes</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>ID</th><th>Rule</th><th>Category</th></tr></thead>
+  <tbody>
+    <tr><td>R05</td><td>Build the candidate list from <strong>schema columns + <code>$translatedAttributes</code> + derived accessors</strong>. Exclude the primary key, foreign keys represented by relationships, technical columns (<code>created_by</code>, <code>updated_by</code>, pivot, morph discriminators) and the <code>translations</code> relation. Where the model has <code>seo_title</code> and <code>seo_description</code>, both are mandatory in the final whitelist.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R06</td><td>Ask for the final whitelist, one checkbox per candidate. Never derive it from <code>$fillable</code> and never use a schema denylist.</td><td><span class="tag j">judgment</span></td></tr>
+    <tr><td>R07</td><td>Emit member names in <code>snake_case</code>, consistent with DB, admin and Vue.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R08</td><td>For an attribute in <code>$translatedAttributes</code>, emit only the value in the negotiated language. Never serialise the <code>translations</code> relation and never produce per-language objects.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R09</td><td>Ask whether a date column is a calendar date or a timestamp. A calendar date uses the model's plain <code>date</code> cast and is served as ISO 8601 <code>YYYY-MM-DD</code>, with <code>null</code> preserved. Use <code>DatePresenter::isoDate()</code> where the Resource has access to the model presenter; otherwise call <code>?-&gt;toDateString()</code> on the cast value. Never hand the <code>Carbon</code> instance directly to the Resource payload: JSON serialization adds a time and may shift the calendar day to UTC. Display formats used by the admin or website are a separate presentation decision.</td><td><span class="tag j">judgment</span></td></tr>
+    <tr><td>R10</td><td>For a derived value, URL or presenter, ask whether it belongs to the public contract, and prefer the stable handle (a URL, a permalink) over infrastructure detail (path, disk, filename). The computation lives on the model or on the trait that owns the data, never as a private helper on the Resource: a Resource serialises, it does not derive.</td><td><span class="tag j">judgment</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note">
+  <strong>Why the candidate list is not <code>$fillable</code>.</strong>
+  <code>$fillable</code> is an <em>input</em> whitelist for mass assignment, not an output contract, so it
+  is both too narrow and too wide. Measured on <code>Project</code>, its union with
+  <code>$translatedAttributes</code> misses <code>video</code>, <code>created_at</code>,
+  <code>updated_at</code> and <code>thumbnail</code>, while adding <code>category_id</code>,
+  <code>image</code> and <code>seo_no_index</code>. Confirmation removes what is extra, but nobody ticks a
+  checkbox for a field never shown — so the list must err wide. Report the differences against
+  <code>$fillable</code> as suspected bugs: on <code>Project</code> that comparison found a years-old typo
+  keeping <code>video</code> out of mass assignment.
+</div>
+
+<h3>Nullability</h3>
+<ul>
+  <li>When a helper returns a string even with no underlying data, test the source column first:
+      <code>$this->doc ? $this->getDocUrl() : null</code>. On empty input <code>era_image_url()</code>
+      returns a placeholder and <code>getDocUrl()</code> a bare folder URL — neither is a document.</li>
+  <li>An approved key stays in the document even when the value is <code>null</code>: the whitelist
+      describes the contract, not the record.</li>
+  <li>Never invent a timestamp for a column that represents a date without a time.</li>
+</ul>
+
+<h3>R36 · The publication flag is <code>is_active</code></h3>
+<p>
+  <span class="tag d">derivable</span> — V1 resources expose the publication flag as
+  <code>is_active</code> and serialize it as a JSON boolean.
+</p>
+
+<h3>R37 · Images are <code>image</code> and <code>thumbnail</code>, independent of storage</h3>
+<p>
+  <span class="tag d">derivable</span> — Two flat attributes, both served by
+  <code>ImagePresenter</code> (also composed by <code>Mediable</code>), so the contract stays uniform
+  while storage migrates model by model:
+</p>
+<ul>
+  <li><code>image</code> — the full asset, or <code>null</code>. The preset is <strong>not</strong> chosen
+      by the Resource: two types must not serve different sizes under the same name.</li>
+  <li><code>thumbnail</code> — the list preview, or <code>null</code>. Here the preset may change without
+      notice (see section 9).</li>
+</ul>
+<p>
+  The accessor returns <code>null</code> by default and the placeholder only on explicit request: a
+  third-party client cannot tell a default picture from the record's own. The placeholder is for Blade and
+  the admin.
+</p>
+<p class="meta">
+  Storage today: <code>news</code> and <code>examples</code> use <code>image_media_id</code> through the
+  <code>imageMedia</code> relation, every other table the <code>image</code> varchar column. The presenter
+  reads the relation first when the model exposes it, then falls back to the column.
+</p>
+
+<h2>3 · Relationships and included</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>ID</th><th>Rule</th><th>Category</th></tr></thead>
+  <tbody>
+    <tr><td>R11</td><td>List the candidate Eloquent relations with their models and resource types. The public name must equal the Eloquent method name: <code>RelationResolver</code> uses it for <code>loadMissing()</code>.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R12</td><td>Ask which identities deserve a public relationship. A foreign key, or an object with its own identity, does not also remain as a duplicated attribute.</td><td><span class="tag j">judgment</span></td></tr>
+    <tr><td>R12b</td><td>Tie-break between R10 and R12. An attribute may accompany a relationship when it is a derived value the related resource does not expose as a field of its own; it may not when it duplicates one the related resource already serves. The name must declare the derived role (<code>thumbnail</code>), not promise the entity.</td><td><span class="tag j">judgment</span></td></tr>
+    <tr><td>R13</td><td>Declare approved relationships in <code>public array $relationships</code>, mapping the relation name to a <strong>Resource class</strong>, never to a model. Do not force linkage or included: without <code>?include=</code> neither <code>relationships</code> nor <code>included</code> may appear.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R14</td><td>Ask how wide the attributes should be, based on the role. An included resource travels multiplied: narrow by default, only what the role needs.</td><td><span class="tag j">judgment</span></td></tr>
+    <tr><td>R15</td><td>Generate an included resource as a leaf: no relationships declared, nested includes inert. A second level requires an explicit decision and an explicit measurement.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R16</td><td>Before converting a Resource, find every caller and every route that returns it. List each collateral endpoint and require at least one smoke test per accepted contract.</td><td><span class="tag d">derivable</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>4 · Eager loading</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>ID</th><th>Rule</th><th>Category</th></tr></thead>
+  <tbody>
+    <tr><td>R17</td><td><code>protected $with</code> may contain <code>translations</code> and nothing else.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R18</td><td>Flag any other relation in <code>$with</code>: it loads data even when the client never asks for it with <code>?include=</code>.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R19</td><td>Every relationship declared in <code>$relationships</code> must be eager loaded at the call site when the client requests it. Never in a reusable builder: <code>EraCmsBuilder</code> is shared with the website and the admin, which have no HTTP request.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R38</td><td>Derive the eager loads from the Resource's own <code>$relationships</code>, intersected with the requested includes — see <code>BaseApiController::includesFor()</code>. <code>sparseIncluded()</code> returns raw user input: passing it to <code>with()</code> unfiltered would let a client load any relation on the model.</td><td><span class="tag d">derivable</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note">
+  <strong>Automatic eager loading does not cover this path.</strong>
+  <code>JsonApiResource</code> calls <code>loadMissing()</code> <em>per resource instance</em>
+  (<code>Illuminate/Http/Resources/JsonApi/Concerns/ResolvesJsonApiElements.php:204</code>), a direct load
+  that never reaches the autoloader — which fires on relation <em>access</em> and batches across the
+  collection. Measured on <code>projects</code> with <code>Model::automaticallyEagerLoadRelationships()</code>
+  enabled: 10 records with <code>?include=tags</code> cost <strong>23 queries</strong> against 3 without the
+  include. Still unverified: whether nested includes (<code>?include=tags.x</code>) are batched.
+</div>
+
+<p>
+  Test the <strong>query count</strong>, not the payload: an assertion on the JSON can never see an N+1.
+  Two shapes are worth having — <code>?include=x</code> costs the same for 2 records as for 10, and an
+  include naming a relation that exists on the model but is undeclared in <code>$relationships</code>
+  costs exactly as much as no include at all.
+</p>
+
+<h2>5 · Language and public visibility</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>ID</th><th>Rule</th><th>Category</th></tr></thead>
+  <tbody>
+    <tr><td>R20</td><td>Delegate parsing, q-values and subtags to <code>Request::getPreferredLanguage()</code>. Put <code>app.locale</code> first among the candidates, so an unsupported language falls back to the configured locale and not to a random first element.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R21</td><td>Call <code>app()->setLocale()</code> and send <code>Content-Language</code> on both the happy path and the error path.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R22</td><td>Keep <code>translatable.use_fallback = false</code>. <code>index</code> filters out records with no content in the negotiated language; <code>show</code> answers 404.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R23</td><td>The public rule lives in a builder scope. <code>index</code> and <code>show</code> call the same scope and never duplicate conditions on <code>is_active</code>, on dates or on translations in the controller.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R24</td><td>Add top-level <code>meta.locale</code> and <code>meta.available_locales</code>. The meta describes the response, so it belongs in the controller through <code>additional()</code>, not in every resource object.</td><td><span class="tag d">derivable</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note">
+  <strong>Why R22 needs its own scope.</strong>
+  <code>published()</code> is shared with the website, so adding the translation filter there changes what
+  the site renders. The API uses a dedicated <code>publishedTranslated()</code> — the rule still lives in
+  the builder, as R23 demands. Without it, measured on <code>projects</code> with
+  <code>Accept-Language: it</code> and no Italian translation: <code>index</code> returns
+  <strong>200 with an empty husk</strong> (<code>{"title":"","slug":null}</code>) and <code>show</code>
+  returns 200 instead of 404, while <code>meta.locale</code> claims <code>"it"</code>.
+</div>
+
+<h2>6 · Document, pagination, ordering, sparse fieldsets</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>ID</th><th>Rule</th><th>Category</th></tr></thead>
+  <tbody>
+    <tr><td>R25</td><td>Configure <code>JsonApiResource::configure(version: '1.1')</code> once in <code>AppServiceProvider::boot()</code>.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R26</td><td>Use Laravel pagination. Assert language meta, <code>current_page</code>, <code>per_page</code>, <code>total</code> and <code>links.first/last/prev/next</code> together; <code>additional()</code> merges with the pagination meta.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R27</td><td>Leave sparse fieldsets <code>?fields[type]=a,b</code> to <code>JsonApiResource</code>; add a test that proves the narrowing.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R28</td><td>Clients select the page size with <code>?per_page=</code>, not <code>page[size]</code>. Accept only integers from 1 through 100, return a JSON:API 422 for invalid input, and preserve the parameter in every pagination link.</td><td><span class="tag j">judgment</span></td></tr>
+    <tr><td>R39</td><td>Every paginated collection carries an explicit, total ordering. The tie-break on the primary key is not optional: <code>sort</code> is nullable everywhere, and without an explicit <code>ORDER BY</code> MySQL guarantees nothing between two queries, so a client paging through can see a record twice or skip one — which a single-page test never exercises. For the collections ordered by <code>sort</code>, <code>EraCmsBuilder::publicListing()</code> carries the filter and both keys, so the tie-break cannot be lost in one controller and kept in the others.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R41</td><td><code>BaseApiController::paginate()</code> owns the shared pagination policy: <code>perPage()</code> resolves a valid client <code>per_page</code>, then a valid <code>api:per_page</code> setting, then <code>static::PER_PAGE</code>, while the paginator preserves the client parameter in its links. The shared cap is 100; an invalid setting falls back to the controller default. A controller the website's setting must not size redeclares <code>PER_PAGE_SETTING</code> as <code>null</code>: the Admin API does. Every collection using the shared policy calls this method; the legacy catalogue keeps its grid-specific value of 24.</td><td><span class="tag j">judgment</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="meta">
+  Ordering adopted: <code>sort, id</code> for projects, faqs, articles, links, metrics and
+  locations, carried by the <code>publicListing()</code> scope; <code>published_at DESC, id DESC</code> for news; <code>date_start ASC, id ASC</code> for
+  courses, because a calendar of what is still to come reads forwards.
+</p>
+
+<h3>R40 · Fixtures carry translations</h3>
+<p>
+  <span class="tag d">derivable</span> — A factory for a translatable model must set at least one
+  translated attribute, so the trait creates the translation row. A fixture without one exercises the
+  shadow columns on the parent table, which production data does not use: on the real database 3 faqs
+  carry 12 translations, 25 articles 88, 5 projects 20. This is not a testing detail — the public scope
+  filters on the translation (<code>scopeTranslatedContent</code> requires a row for the current locale
+  with a non-empty <code>title</code>), so a factory that skips it makes every record invisible the moment
+  the endpoint filters correctly, which reads as a broken feature rather than a broken fixture.
+</p>
+<p>
+  Two schema traps. Where the parent table declares the translated column <code>NOT NULL</code>
+  (<code>links</code>, <code>metrics</code>, <code>locations</code>), the factory must write the shadow
+  column back in <code>configure()</code> as <code>ProjectFactory</code> does, or the insert fails. And
+  where the translation table has required columns of its own
+  (<code>location_translations.created_by</code>), only the locale-keyed form of the factory reaches them.
+</p>
+
+<h2>7 · Error objects</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>ID</th><th>Rule</th><th>Category</th></tr></thead>
+  <tbody>
+    <tr><td>R29</td><td>Convert any response with status ≥ 400 on a V1 resource route through the single <code>$exceptions->respond()</code> in <code>bootstrap/app.php</code>. The gate works by exclusion: all of <code>api/v1/*</code> minus <code>auth</code> and <code>user</code> while the <code>user-api</code> Capability is on, in both the exact and the <code>/*</code> forms, plus all of <code>api/admin/v1/*</code>, which has no exception.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R30</td><td>Reuse the status of an exception Laravel already rendered. Emit top-level <code>{"errors": [...]}</code>; <code>data</code> and <code>errors</code> never coexist.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R31</td><td>Emit <code>status</code> as a string; <code>title</code> stable from <code>Response::$statusTexts</code>; <code>detail</code> specific but sanitised. For 401/403/404/5xx use translated keys, never the internal model or framework message.</td><td><span class="tag j">judgment</span> — fixed globally</td></tr>
+    <tr><td>R32</td><td>For a <code>ValidationException</code>, emit one error object per message with <code>source.pointer = /data/attributes/{field}</code>.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R33</td><td>When <code>APP_DEBUG</code> is true add exception, file and line to <code>meta</code>; when false omit <code>meta</code> entirely.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R34</td><td>Set <code>Content-Type: application/vnd.api+json</code> and the negotiated <code>Content-Language</code> on error responses too.</td><td><span class="tag d">derivable</span></td></tr>
+    <tr><td>R35</td><td>Keep <code>Route::fallback(fn () => abort(404))</code> in <code>routes/api.php</code>, the single fallback for <code>routes/api/user.php</code> and <code>routes/api/admin.php</code>; otherwise the web fallback redirects to the homepage and the handler never sees the error. A switched-off API (the <code>user-api</code> Capability, <code>config/eraCms/api/routes.php</code> for the Admin API) registers none of its routes, only an any-method catch-all on its prefix that answers 404 (the fallback is GET-only and would answer writes 405).</td><td><span class="tag d">derivable</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<pre><code>{ "errors": [{ "status": "404", "title": "Not Found",
+               "detail": "The requested resource does not exist." }] }
+
+{ "errors": [{ "status": "422", "title": "Unprocessable Content",
+               "detail": "The email field is required.",
+               "source": { "pointer": "/data/attributes/email" } }] }</code></pre>
+
+<h2>8 · Two traps outside the API</h2>
+<p>Not API rules — traps you spring by editing the files they name.</p>
+<ul>
+  <li><strong>One <code>respond()</code> slot per application.</strong> <code>bootstrap/app.php</code>
+      registers a single <code>$exceptions->respond()</code> callback that rewrites V1 resource errors as
+      JSON:API. Registering a second one silently discards the first; whoever needs response finalisation
+      next shares that closure.</li>
+  <li><strong>Migrations and <code>db/era_install.sql</code> are two sources for one schema.</strong>
+      The dump is canonical — <code>eracms:install</code> imports it — but the test suite builds its
+      database from the migrations, so a divergence surfaces as a broken test, not a broken install.
+      Nothing verifies the alignment automatically.</li>
+</ul>
+
+<h2>9 · Declared deviations</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Deviation</th><th>Status</th><th>Reason</th></tr></thead>
+  <tbody>
+    <tr><td>snake_case members</td><td>Conforms; deviates from a SHOULD</td><td>Consistency with DB, admin and Vue; underscores are allowed by the spec.</td></tr>
+    <tr><td><code>?page=</code> / <code>?per_page=</code> pagination</td><td>Known deviation</td><td>Laravel-style query parameters are used instead of <code>page[number]</code> / <code>page[size]</code>. The response links preserve both values.</td></tr>
+    <tr><td>No <code>?sort=</code>, no <code>?filter=</code></td><td>Out of scope</td><td>They need application code Laravel 13 does not provide.</td></tr>
+    <tr><td><code>imageMedia</code> relationship in camelCase</td><td>Framework constraint</td><td>The public name must equal the Eloquent method used by <code>RelationResolver</code>.</td></tr>
+    <tr><td><code>thumbnail</code> beside the <code>imageMedia</code> relationship</td><td>Exception allowed by R12b</td><td>A list shortcut avoiding an <code>?include=</code> for data consumed on every render. A transformation, not a field of <code>media</code>: the contract promises a small preview, <em>not a fixed size</em>.</td></tr>
+    <tr><td><code>variant_attributes</code> embedded in <code>product_variants</code></td><td>Exception to R12</td><td>Each variant serves its Attributes, with their Attribute Group, as a list attribute instead of a relationship. The variant resource declares no relationship, so it stays a leaf under R15. A client needs them on every render of the variant selectors, the groups of the active variants are derivable from them, and they replace the removed <code>/product/{id}/combinations</code> without a nested include nor a <code>Product::attributeGroups()</code> relation. Not a full replacement: the old lookup could also return groups attached only to inactive variants, which the <code>variants</code> include deliberately leaves out.</td></tr>
+    <tr><td>JSON:API errors on endpoints whose happy path is still legacy</td><td>Declared temporary hybrid</td><td>Future migrations complete the success path only; auth and user stay legacy RPC.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>10 · Known debts</h2>
+<ul>
+  <li><code>media_translations.alt</code> is missing from the migrations: on a clean install <code>MediaResource.attributes.alt</code> is always null and cannot be written.</li>
+  <li>Image data in the dump is inconsistent; do not use the current dump as evidence that the <code>imageMedia</code> relation works.</li>
+  <li><code>Media::$with = ['translations', 'media_category']</code> breaks R17; removing it reaches the admin file manager.</li>
+  <li><code>translatable.locales</code> does not match <code>app.locales</code>. Inert today with <code>use_fallback = false</code>, active the moment the fallback is switched on.</li>
+  <li>Thumbnails are generated inline: <code>era_image_url()</code> creates the variant on first call inside the request, so a cold-cache index of 10 records pays up to 10 synchronous transformations.</li>
+  <li>The thumbnail carries no <code>alt</code>: the text alternative lives on <code>MediaResource</code>, reachable only with <code>?include=imageMedia</code>. That is the accessibility cost of the R12b exception.</li>
+  <li>PHPStan's error count is not stable between a cold and a warm result cache. Run <code>vendor/bin/phpstan clear-result-cache</code> before comparing revisions, and compare against the merge base rather than a remembered number.</li>
+  <li>PHPStan cannot see model scopes through a custom builder, so <code>translatedContent()</code> is baselined on <code>EraCmsBuilder</code> and <code>NewsBuilder</code>. A class-level <code>@method</code> annotation resolves it if the baseline becomes a nuisance.</li>
+  <li><code>ArticleResource</code> defines <code>toArray()</code> instead of <code>toAttributes()</code> — it works because <code>JsonApiResource</code> falls back to it — and exposes <code>parent_id</code>, which R12 wants as a relationship.</li>
+  <li><code>products</code> serves <code>upc</code>, <code>is_promo</code>, <code>available_for_order</code>, <code>available_at</code> and <code>replaced_code</code>, which have no column on <code>products</code> (only on <code>product_variants</code>, or nowhere): always <code>null</code>. They are in the whitelist because the legacy detail served them.</li>
+  <li>Columns nothing can write, the shape of the <code>Project.video</code> typo: <code>links.description</code> and <code>metrics.image</code> are in neither <code>$fillable</code> nor the admin form. Both stay out of the contract.</li>
+  <li><code>Location::parents()</code> and <code>countries()</code> derive <code>parents_id</code> and <code>country_id</code>; the columns are <code>parent_id</code> and <code>country_code</code>. <code>locations</code> is served as a leaf until they are fixed.</li>
+  <li><code>trans('routes.location')</code> is in neither language file, so <code>getPermalink()</code> returns the literal <code>/en/routes.location</code>. <code>locations</code> serves <code>slug</code> and no <code>permalink</code>.</li>
+</ul>
+
+<h2>10b · What is implemented today</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Type</th><th>R36 <code>is_active</code></th><th>R37 image</th><th>R38 eager loading</th><th>R39 ordering</th><th>R22 translated</th><th>R03b typed id</th></tr></thead>
+  <tbody>
+    <tr><td>news</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+    <tr><td>articles</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+    <tr><td>faqs</td><td>yes</td><td>yes</td><td>no relationships</td><td>yes</td><td>yes</td><td>yes</td></tr>
+    <tr><td>projects</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+    <tr><td>category</td><td>yes</td><td>yes</td><td>yes</td><td>not paginated</td><td>yes</td><td>slug lookup</td></tr>
+    <tr><td>courses</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>not translatable</td><td>yes</td></tr>
+    <tr><td>links</td><td>yes</td><td>yes</td><td>no relationships</td><td>yes</td><td>yes</td><td>yes</td></tr>
+    <tr><td>metrics</td><td>yes</td><td>no (known debt)</td><td>no relationships</td><td>yes</td><td>yes</td><td>yes</td></tr>
+    <tr><td>locations</td><td>yes</td><td>yes</td><td>no relationships</td><td>yes</td><td>yes</td><td>yes</td></tr>
+    <tr><td>products</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="meta">
+  Two visibility notes. <code>courses</code> is the one type whose shared scope filters on a date:
+  <code>upcoming()</code> is called by <code>index</code> <em>and</em> <code>show</code>, as R23 demands, so
+  a course that has already started leaves the calendar and answers 404 on its own id. And
+  <code>category</code> and <code>tag</code> have moved out of <code>services/</code> to <code>/api/v1/categories</code>
+  and <code>/api/v1/tags</code>, behind
+  the same authentication as the content types. The <code>product</code> routes were already behind it.
+  <code>products</code> serves its variants only as <code>?include=variants</code>, and only with
+  <code>eraCms.store.advanced_product</code> on; the former <code>/product/{id}/variant</code> and
+  <code>/product/{id}/combinations</code> are removed and answer 404.
+</p>
+
+<h2>11 · Checklist for a new or migrated endpoint</h2>
+<ol class="checklist">
+  <li><strong>Freeze the existing contract.</strong> Routes, controllers, Resource, auth, every internal or external consumer (R16).</li>
+  <li><strong>Find every caller.</strong> <code>rg "{Resource}|api/v1/{route}" app routes resources tests</code> — record the endpoints dragged along by the same class.</li>
+  <li><strong>Inspect the model.</strong> Primary key, schema, casts and accessors, <code>$translatedAttributes</code>, relations, <code>$with</code>, builder scopes, presenters.</li>
+  <li><strong>Generate the candidates</strong> (R01–R03, R05, R11) and compare against <code>$fillable</code>, reporting differences as suspected bugs.</li>
+  <li><strong>Ask the questions.</strong> Attribute whitelist, slug, dates, derived values, public relations, width of included resources, page size.</li>
+  <li><strong>Write the contract tests first</strong> — one per observable decision and per accepted collateral endpoint.</li>
+  <li><strong>Implement the Resource.</strong> <code>toAttributes(Request $request): array</code>, approved relationships mapped to Resource classes, included resources as leaves.</li>
+  <li><strong>Align the controller.</strong> Same scope on <code>index</code> and <code>show</code>, <code>findOrFail()</code>, deterministic ordering (R39), eager loading from <code>includesFor()</code> (R38), <code>additional(['meta' =&gt; ...])</code>.</li>
+  <li><strong>Clean the PHPStan baseline surgically.</strong> A <code>@mixin</code> docblock resolves properties that were unknown before, orphaning baseline entries as <code>ignore.unmatched (non-ignorable)</code>. Remove only those your change orphaned — regenerating the file absorbs unrelated drift invisibly.</li>
+  <li><strong>Hook the type into the cross-resource data providers</strong> (<code>PubAttributeTest</code>, <code>LocaleMetaTest</code>). A type absent from the provider is not covered by the cross-cutting rules, however rich its own suite is.</li>
+  <li><strong>Verify the error paths.</strong> 401, 404 by id, 404 by route, 422 where applicable, 500; language and content type; confirm the legacy RPC endpoints stay legacy.</li>
+  <li><strong>Measure queries and radius.</strong> No N+1, no relation paid for without an include, no neighbouring endpoint changed without a test.</li>
+  <li><strong>Align migrations and <code>db/era_install.sql</code></strong> when the schema moved.</li>
+  <li><strong>Run the gates.</strong> Targeted tests → full suite → Pint → PHPStan with no new errors.</li>
+  <li><strong>Record deviations.</strong> Update section 9 only when a global rule changes; a local choice stays in the resource's own ticket.</li>
+</ol>
+
+<h2>12 · Minimum test matrix</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Area</th><th>Mandatory assertion</th></tr></thead>
+  <tbody>
+    <tr><td>Document</td><td><code>Content-Type</code>, <code>jsonapi.version</code>, <code>data.type</code>, <code>data.id</code> as a string.</td></tr>
+    <tr><td>Attributes</td><td>Exact whitelist; absence of <code>id</code>, <code>type</code>, foreign keys and excluded attributes.</td></tr>
+    <tr><td>Dates and nulls</td><td>ISO format and the agreed normalisations.</td></tr>
+    <tr><td>Language</td><td>Exact header, subtags, q-values, configured fallback, content in the effective language.</td></tr>
+    <tr><td>Visibility</td><td>Published record present; draft, future-dated and untranslated records absent or 404.</td></tr>
+    <tr><td>Relationships</td><td>Absent without an include; linkage plus <code>included</code> on request; leaves with no second level.</td></tr>
+    <tr><td>Sparse fieldsets</td><td><code>?fields[type]=…</code> narrows the attributes.</td></tr>
+    <tr><td>Pagination and meta</td><td>Laravel meta and locale meta coexist; top-level links present; ordering stable across pages.</td></tr>
+    <tr><td>Query cost</td><td>Query count on <code>index?include=…</code> constant with respect to the number of records.</td></tr>
+    <tr><td>Errors</td><td>401/404/422/500 as <code>errors</code> documents, sanitised and localised detail, conditional debug meta.</td></tr>
+    <tr><td>Radius</td><td>A smoke test for every other route that reuses the converted Resource.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<hr>
+
+<p class="meta">
+  Primary sources: JSON:API 1.1 specification and recommendations; Laravel 13 Eloquent API Resources;
+  <code>vendor/laravel/framework/src/Illuminate/Http/Resources/JsonApi/</code> for the behaviour actually
+  installed.
+</p>
+
+</main>
+</body>
+</html>

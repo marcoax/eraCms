@@ -1,0 +1,86 @@
+/*
+ | Admin design tokens: default values only.
+ | Customise per installation by editing this file and rebuilding with Vite.
+ | `app.css` maps them into the Tailwind `@theme`; `.dark` on <html> switches to the dark values.
+*/
+:root {
+    /* ACCENT — default preset: Green */
+    --primary: #0f8560;
+    --accent: #e2f3eb;
+    --primary-foreground: #ffffff;
+
+    --background: #f5f5f3;
+    --foreground: #1c1c1e;
+    --card: #ffffff;
+    --card-foreground: #1c1c1e;
+    --popover: #ffffff;
+    --popover-foreground: #1c1c1e;
+    --secondary: #f3f3f0;
+    --secondary-foreground: #1c1c1e;
+    --muted: #f3f3f0;
+    --muted-foreground: #6c6c70;
+    /* selected text on the soft accent: the primary, darkened to reach 4.5:1 with every preset */
+    --accent-foreground: color-mix(in oklch, var(--primary), var(--foreground) 35%);
+    --border: #e6e6e2;
+    /* field borders reach 3:1 on the card; --border stays for decorative dividers */
+    --input: #93938f;
+    --ring: var(--primary);
+
+    /* sidebar is a light surface, not a coloured block */
+    --sidebar: var(--card);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--primary);
+
+    /* status */
+    --info: #207bb5;
+    --info-foreground: #ffffff;
+    --success: #078737;
+    --success-foreground: #ffffff;
+    --success-soft: #67cd7a;
+    --warning: #ffc107;
+    --warning-foreground: #303030;
+    --destructive: #dc3545;
+    --destructive-foreground: #ffffff;
+    --highlight: #d75c4b;
+
+    --overlay: rgb(10 10 12 / 0.42);
+    --shadow-modal: 0 20px 60px rgb(0 0 0 / 0.25);
+
+    /* `app.css` derives the radius scale from this value */
+    --radius: 8px;
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+.dark {
+    --primary: #3cc895;
+    --accent: #143a2d;
+    --primary-foreground: #06140f;
+
+    --background: #111113;
+    --foreground: #ececee;
+    --card: #1a1a1d;
+    --card-foreground: #ececee;
+    --popover: #1a1a1d;
+    --popover-foreground: #ececee;
+    --secondary: #232327;
+    --secondary-foreground: #ececee;
+    --muted: #232327;
+    --muted-foreground: #9b9ba1;
+    --border: #2a2a2f;
+    /* field borders must stand out on the card surface */
+    --input: #66666e;
+    --accent-foreground: var(--primary);
+    /* lighter red with dark text, as the primary: reaches 4.5:1 as text on the card and as a filled button */
+    --destructive: #f0616d;
+    --destructive-foreground: #1c0306;
+    --overlay: rgb(0 0 0 / 0.65);
+}
+
+/* ACCENT PRESETS — copy one block over the ACCENT lines above (light in :root, dark in .dark)
+   Indigo      light #5546dc / #ecebfc / #ffffff   dark #958bf7 / #26224f / #0d0b24
+   Terracotta  light #bd4b37 / #fbeae5 / #ffffff   dark #ec8a76 / #3e231c / #1d0d09
+   Graphite    light #1d1d1f / #ececea / #ffffff   dark #f2f2f2 / #2c2c2e / #111111
+   (order: --primary / --accent / --primary-foreground)
+*/

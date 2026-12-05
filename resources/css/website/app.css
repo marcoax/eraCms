@@ -1,0 +1,320 @@
+@import 'tailwindcss';
+@import './typography.css';
+@import './alert.css';
+@import './auth.css';
+@import './button.css';
+@import './home.css';
+@import './catalog.css';
+@import './news.css';
+@import './page.css';
+@import './breadcrumb.css';
+@import './card.css';
+@import './cart.css';
+@import './form.css';
+@import './table.css';
+@import './utility.css';
+@import './user-nav-bar.css';
+@import './reserved-area.css';
+@import './navbar.css';
+@import './navbar-default.css';
+
+@import 'tw-animate-css';
+
+@source "../../views";
+@source "../../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../js";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Doto', ui-monospace, monospace;
+    --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --radius-lg: var(--radius);
+    --radius-card: 24px;
+    --radius-card-lg: 28px;
+    --radius-pill: 9999px;
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-page: var(--page);
+    --color-page-foreground: var(--page-foreground);
+    --color-surface: var(--surface);
+    --color-surface-foreground: var(--surface-foreground);
+    --color-surface-inverse: var(--surface-inverse);
+    --color-surface-inverse-foreground: var(--surface-inverse-foreground);
+
+    --color-ink-100: var(--ink-100);
+    --color-ink-150: var(--ink-150);
+    --color-ink-200: var(--ink-200);
+    --color-ink-300: var(--ink-300);
+    --color-ink-350: var(--ink-350);
+    --color-ink-400: var(--ink-400);
+    --color-ink-500: var(--ink-500);
+    --color-ink-550: var(--ink-550);
+    --color-ink-600: var(--ink-600);
+    --color-ink-700: var(--ink-700);
+    --color-ink-750: var(--ink-750);
+    --color-ink-850: var(--ink-850);
+
+    --color-dots: var(--dots);
+    --color-dots-dot: var(--dots-dot);
+    --color-dots-inverse: var(--dots-inverse);
+    --color-dots-inverse-dot: var(--dots-inverse-dot);
+    --color-dots-overlay-dot: var(--dots-overlay-dot);
+    --color-backdrop: var(--backdrop);
+
+    --shadow-menu: 0 24px 60px rgb(0 0 0 / 18%);
+    --shadow-menu-sm: 0 20px 50px rgb(0 0 0 / 18%);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-feedback-success: #e9f6ee;
+    --color-feedback-success-foreground: #14532d;
+    --color-feedback-pending: #fff4db;
+    --color-feedback-pending-foreground: #6b4a00;
+    --color-feedback-error: #fdecec;
+    --color-feedback-error-foreground: #8f1016;
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-4: var(--color-4);
+    --color-5: var(--color-5);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.18 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: #d71921;
+    --accent-foreground: #ffffff;
+    --page: #f4f4f4;
+    --page-foreground: #111111;
+    --surface: #ffffff;
+    --surface-foreground: #111111;
+    --surface-inverse: #111111;
+    --surface-inverse-foreground: #ffffff;
+    /* Neutral greys of the front-end, light to dark: dividers, glyphs, secondary text. */
+    --ink-100: #eeeeee;
+    --ink-150: #dddddd;
+    --ink-200: #cfcfcf;
+    --ink-300: #bbbbbb;
+    --ink-350: #aaaaaa;
+    --ink-400: #999999;
+    --ink-500: #888888;
+    --ink-550: #777777;
+    --ink-600: #666666;
+    --ink-700: #555555;
+    --ink-750: #444444;
+    --ink-850: #333333;
+    /* Dotted surfaces: light placeholder, dark hero/CTA, the fullscreen menu's dots. */
+    --dots: #e4e4e4;
+    --dots-dot: #00000022;
+    --dots-inverse: #1a1a1a;
+    --dots-inverse-dot: #ffffff26;
+    --dots-overlay-dot: #ffffff14;
+    --backdrop: rgb(17 17 17 / 45%);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --success: #08a643;
+    --success-foreground: #ffffff;
+    --warning: #ffc107;
+    --warning-foreground: #303030;
+    --info: #3c9edd;
+    --info-foreground: #ffffff;
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.87 0 0);
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.87 0 0);
+    --color-4: oklch(0.77 0.02 40.73);
+    --color-5: oklch(0.93 0.01 0);
+    --black: oklch(0.18 0 0);
+
+
+    --footer-contact-height: 3.5rem;
+    --navbar-height-mobile: 60px;
+    --navbar-height-content-mobile: 30px;
+    --navbar-height-logo-mobile: 30px;
+    --navbar-height: 80px;
+    --navbar-height-content: 35px;
+    --navbar-height-logo: 35px;
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.145 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.145 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.985 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.637 0.237 25.331);
+    --border: oklch(0.269 0 0);
+    --input: oklch(0.269 0 0);
+    --ring: oklch(0.439 0 0);
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.985 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.269 0 0);
+    --sidebar-ring: oklch(0.439 0 0);
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground font-sans text-base font-normal mt-(--navbar-height-mobile) lg:mt-(--navbar-height);
+    }
+
+    body.default {
+        @apply mt-[64px] md:mt-[80px]
+    }
+
+    body.landing_lang {
+        @apply text-xs  mt-['115px'] lg:mt-['170px'] lg:text-sm;
+    }
+
+    footer {
+        @apply text-xs bg-primary font-normal;
+    }
+
+    .navbar-brand {
+    }
+
+    section {
+        @apply py-10 lg:py-20 px-5 lg:px-0 font-normal;
+
+        .footer-tabs {
+            @apply py-3 bg-4 text-white;
+        }
+    }
+
+    section.footer-tabs {
+        @apply py-0 bg-4 text-white grid grid-cols-2 px-0 text-2xl;
+    }
+
+    main {
+        @apply py-5 lg:py-10 px-5 lg:px-0 font-normal mb-5;
+    }
+
+    .container {
+        @apply flex flex-col lg:flex-row w-full lg:w-3/4  mx-auto;
+    }
+
+    #main-bar {
+        z-index: 2000;
+        @apply bg-white;
+    }
+}
+
+@layer components {
+    /* newsletter*/
+    .newsletter-form .form-control {
+    }
+
+    .newsletter-form .btn {
+        @apply px-4 border-0 rounded-none outline-none rounded-r hover:bg-accent hover:text-white;
+    }
+}

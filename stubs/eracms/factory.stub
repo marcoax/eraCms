@@ -1,0 +1,19 @@
+<?php
+
+namespace Database\Factories;
+
+{{ imports }}
+
+/**
+ * @extends Factory<{{ entity }}>
+ */
+class {{ entity }}Factory extends Factory
+{
+    public function definition(): array
+    {
+        return [
+{{ definition }}
+            'is_active' => true,
+        ];
+    }
+}

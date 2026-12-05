@@ -1,0 +1,26 @@
+@layer components {
+    .dropdown-toggle::after {
+        content: '';
+        @apply inline-block border-x-4 border-t-4 border-x-transparent;
+    }
+
+    .dropdown-toggle-split {
+        @apply min-w-0 px-3;
+    }
+
+    .dropdown-menu {
+        @apply z-[1050] min-w-40 max-w-[calc(100vw-1rem)] max-h-[var(--reka-dropdown-menu-content-available-height)] overflow-y-auto rounded-md border border-border bg-popover py-2 text-popover-foreground shadow-md;
+    }
+
+    .dropdown-item {
+        @apply flex w-full cursor-pointer items-center gap-2 px-6 py-1.5 text-left whitespace-nowrap no-underline outline-none;
+    }
+
+    .dropdown-item:is(:hover, :focus, [data-highlighted]) {
+        @apply bg-accent text-accent-foreground;
+    }
+
+    .dropdown-item[data-disabled] {
+        @apply pointer-events-none opacity-50;
+    }
+}

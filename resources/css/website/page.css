@@ -1,0 +1,507 @@
+/* Generic page (website/normal, template_subpage), direction A "Dot Matrix chiaro". */
+
+@layer base {
+    body:has(.page-generic) {
+        background-color: var(--color-page);
+    }
+}
+
+@layer components {
+    .page-heading-section {
+        @apply px-0 pt-2 pb-6 lg:pb-10;
+    }
+
+    .page-heading {
+        @apply flex flex-col justify-between gap-8 rounded-card px-5 py-5 text-surface-inverse-foreground md:gap-14 md:rounded-card-lg md:px-12 md:py-8;
+    }
+
+    .page-heading__breadcrumb {
+        @apply flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] tracking-[.08em] text-ink-300 uppercase md:text-xs;
+
+        a {
+            @apply py-1 text-ink-300 no-underline hover:text-surface-inverse-foreground;
+        }
+    }
+
+    .page-heading__main {
+        @apply flex flex-col gap-4 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-8;
+    }
+
+    .page-heading__lead {
+        @apply text-[15px] leading-[1.55] text-ink-200 md:max-w-[460px] md:text-[17px] md:leading-[1.6];
+
+        p {
+            @apply m-0;
+        }
+    }
+
+    .page-section {
+        @apply px-0 pt-0 pb-12 lg:pb-14;
+    }
+
+    .page-section:has(+ .page-blocks .blocks-item, + .page-section .page-child) {
+        @apply pb-4 lg:pb-6;
+    }
+
+    .page-generic > :last-child {
+        @apply pb-12 lg:pb-16;
+    }
+
+    .page-blocks:not(:has(.blocks-item)) {
+        @apply hidden;
+    }
+
+    /* Mobile: the aside dissolves so media comes before the text and documents after it. */
+    .page-article {
+        @apply flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12;
+    }
+
+    .page-article__body {
+        @apply min-w-0 px-2 lg:flex-1 lg:px-0;
+    }
+
+    .page-article__aside {
+        @apply contents lg:flex lg:w-[420px] lg:shrink-0 lg:flex-col lg:gap-4;
+
+        > * {
+            @apply order-1 lg:order-none;
+        }
+
+        > .page-article__media {
+            @apply -order-1 lg:order-none;
+        }
+    }
+
+    /* Hide the media column when the item has nothing to show in it. */
+    .page-article__media:not(:has(img, iframe)) {
+        @apply hidden;
+    }
+
+    .page-article__aside:not(:has(img, iframe, a)) {
+        @apply hidden;
+    }
+
+    .page-article__media {
+        @apply overflow-hidden rounded-card;
+
+        img {
+            @apply aspect-[4/3] w-full object-cover;
+        }
+
+        iframe {
+            @apply block;
+        }
+    }
+
+    .page-article__media--wide img {
+        @apply aspect-[16/9] md:aspect-[21/9];
+    }
+
+    .document-list {
+        @apply rounded-card bg-surface p-5 md:p-6;
+    }
+
+    .document-list-item {
+        @apply flex min-h-11 items-center gap-3 border-t border-ink-100 py-3.5 text-primary no-underline hover:text-accent;
+    }
+
+    .document-list-item__badge {
+        @apply inline-flex shrink-0 items-center justify-center rounded-lg bg-surface-inverse px-2 py-1.5 text-[11px] text-surface-inverse-foreground;
+    }
+
+    .page-child {
+        @apply rounded-card bg-surface p-3 md:p-4;
+    }
+
+    .page-blocks .blocks-item {
+        @apply mx-0 w-full rounded-card p-4 md:p-6 lg:w-full;
+
+        img,
+        iframe {
+            @apply rounded-2xl;
+        }
+    }
+}
+
+/* Unlayered, like typography.css: utilities cannot override its h1/h2 sizes and margins. */
+.page-title {
+    @apply m-0 font-display text-[40px] leading-none font-extrabold md:text-7xl;
+}
+
+.page-prose {
+    @apply text-[17px] leading-[1.7] text-ink-850 md:text-lg;
+
+    p,
+    ul,
+    ol {
+        @apply mt-0 mb-5;
+    }
+
+    /* Lead paragraph: only when more text follows, so a one-paragraph page stays at body size. */
+    > p:first-child:has(+ p, + h2, + h3, + ul, + ol) {
+        @apply text-[19px] leading-normal text-primary md:text-2xl;
+    }
+
+    h2,
+    h3,
+    .page-child__title,
+    .blocks-title {
+        @apply mt-8 mb-3 font-sans text-[23px] leading-tight font-semibold tracking-[-.01em] text-primary normal-case md:mt-10 md:mb-4 md:text-3xl;
+    }
+
+    h3 {
+        @apply text-xl md:text-2xl;
+    }
+
+    > h2:first-child,
+    > h3:first-child,
+    h2.page-child__title {
+        @apply mt-0;
+    }
+
+    ul {
+        @apply flex list-disc flex-col gap-2 pl-[22px];
+    }
+
+    ol {
+        @apply flex list-decimal flex-col gap-2 pl-[22px];
+    }
+
+    a:not(.btn-pill) {
+        @apply text-primary underline underline-offset-4 hover:text-accent;
+    }
+}
+
+/* Unlayered: page-media-block, shared with other pages, puts a bottom margin utility on its image. */
+.page-article__media img {
+    margin: 0;
+}
+
+/* Unlayered: block templates (shared with the news detail) carry `container` and bg-* utilities. */
+.page-blocks .blocks-item {
+    max-width: none;
+    background-color: var(--color-surface);
+}
+
+.page-blocks .blocks-item .btn {
+    @apply min-h-11 rounded-pill border border-primary bg-transparent px-6 py-3 font-sans text-base font-medium text-primary normal-case outline-0 hover:bg-primary hover:text-surface-inverse-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+}
+
+.page-blocks .blocks-title {
+    @apply mt-0 mb-3 font-sans text-[23px] leading-tight font-semibold tracking-[-.01em] text-primary md:text-3xl;
+}
+
+.page-blocks .blocks-subtitle {
+    @apply m-0 mb-3 font-mono text-[11px] font-normal tracking-[.12em] text-accent uppercase md:text-xs;
+}
+
+/* Beats the legacy SCSS `.download` (block, accent text), which loads in a separate stylesheet. */
+.page-generic .download {
+    @apply inline-flex text-base text-primary hover:text-surface-inverse-foreground;
+}
+
+/* The sharer is shared with the news detail, which restyles it the same way. */
+.page-generic .page-share,
+.news-single .page-share {
+    @apply m-0 flex flex-wrap items-center gap-2 border-0 p-0;
+
+    .page-share__label {
+        @apply pr-1 font-mono text-xs text-ink-600 uppercase;
+    }
+
+    > a,
+    > button {
+        @apply m-0 inline-flex size-11 cursor-pointer items-center justify-center rounded-pill border border-ink-200 text-base text-primary hover:border-primary hover:text-accent;
+    }
+
+    .page-share__status {
+        @apply font-mono text-xs text-ink-600;
+    }
+}
+
+/* The legacy SCSS clearfix `.grid::after` (a later stylesheet) becomes a grid item and takes the first cell once the children are reordered. */
+.page-child.grid::after {
+    content: none;
+}
+
+/* FAQ list: one white card per question, the first one open. */
+.faq-list {
+    @apply mx-auto flex w-full max-w-[1320px] flex-col gap-2.5 px-3 pt-0 pb-14 md:gap-3 md:px-6 md:pt-6 md:pb-30;
+}
+
+.faq-item {
+    @apply rounded-[20px] bg-surface md:rounded-card;
+}
+
+.faq-item__question {
+    @apply flex min-h-11 w-full cursor-pointer items-center gap-3 border-0 bg-transparent px-4 py-[18px] text-left font-sans text-primary md:gap-5 md:px-7 md:py-6;
+}
+
+.faq-item__number {
+    @apply hidden w-7 font-mono text-[13px] text-ink-500 md:block;
+}
+
+.faq-item__title {
+    @apply flex-1 text-base leading-[1.35] font-semibold md:text-xl md:leading-[1.3];
+}
+
+.faq-item__toggle {
+    @apply flex size-9 shrink-0 items-center justify-center rounded-pill bg-page font-mono text-base text-primary md:size-10 md:text-lg;
+}
+
+.faq-item__toggle::before {
+    content: '+';
+}
+
+.faq-item__question[aria-expanded='true'] .faq-item__toggle {
+    @apply bg-surface-inverse text-surface-inverse-foreground;
+}
+
+.faq-item__question[aria-expanded='true'] .faq-item__toggle::before {
+    content: '−';
+}
+
+.faq-item__answer {
+    @apply px-4 pb-5 text-[15px] leading-[1.65] text-ink-750 md:pr-7 md:pb-7 md:pl-[76px] md:text-[17px] md:leading-[1.7];
+
+    p {
+        @apply mt-0 mb-3 last:mb-0;
+    }
+
+    a {
+        @apply text-primary underline underline-offset-4 hover:text-accent;
+    }
+}
+
+/* Courses list: one white card per course, date column on the left. */
+@layer components {
+    .course-list {
+        @apply mx-auto flex w-full max-w-[1320px] flex-col gap-2.5 px-3 pt-0 pb-14 md:gap-3 md:px-6 md:pb-30;
+    }
+
+    .course-item {
+        @apply flex flex-col gap-2.5 rounded-[20px] bg-surface p-5 md:flex-row md:flex-wrap md:gap-8 md:rounded-card md:p-8;
+    }
+
+    .course-item__date {
+        @apply flex flex-row flex-wrap items-center justify-between gap-2 md:flex-[0_0_200px] md:flex-col md:items-start md:justify-start md:gap-2.5;
+    }
+
+    .course-item__day {
+        @apply hidden font-display text-[44px] leading-none font-extrabold md:block;
+    }
+
+    .course-item__range {
+        @apply font-mono text-xs text-accent md:text-[13px];
+    }
+
+    .course-item__category {
+        @apply rounded-pill bg-page px-2.5 py-[5px] font-mono text-[11px] text-primary md:px-3 md:py-1.5 md:text-xs;
+    }
+
+    .course-item__body {
+        @apply flex min-w-0 flex-col gap-2.5 md:flex-[1_1_560px];
+    }
+
+    .course-item__title {
+        @apply m-0 text-[22px] leading-[1.2] font-semibold md:text-[28px];
+    }
+
+    .course-item__subtitle {
+        @apply m-0 text-[15px] text-ink-750 md:text-[17px];
+    }
+
+    .course-item__location {
+        @apply flex items-center gap-1.5 font-mono text-xs text-ink-500 md:gap-2 md:text-[13px];
+    }
+
+    .course-item__description {
+        @apply mt-1 text-[15px] leading-[1.6] text-ink-750 md:text-base md:leading-[1.65];
+
+        p {
+            @apply mt-0 mb-3 last:mb-0;
+        }
+    }
+
+    .course-empty {
+        @apply flex items-center gap-4 rounded-[20px] border border-dashed border-ink-300 p-6 md:rounded-card md:p-10;
+
+        p {
+            @apply m-0 text-base text-ink-750 md:text-lg;
+        }
+    }
+
+    .course-empty__dot {
+        @apply size-2.5 shrink-0 rounded-full bg-ink-300;
+    }
+}
+
+/* Projects list and masonry widget: filter pills and white cards. */
+@layer components {
+    .widgets-masonry-bar {
+        @apply mx-auto flex w-full max-w-[1320px] flex-wrap gap-2 px-3 pb-5 md:px-6 md:pb-8;
+
+        a {
+            @apply inline-flex min-h-11 items-center rounded-pill bg-surface px-4 py-3 font-mono text-[13px] text-primary no-underline md:px-[18px];
+        }
+
+        a.active {
+            @apply bg-surface-inverse text-surface-inverse-foreground;
+        }
+    }
+
+    .widgets-masonry__grid {
+        @apply mx-auto w-full max-w-[1320px] px-1.5 pb-14 md:px-4 md:pb-30;
+    }
+
+    .project-card {
+        @apply block rounded-[20px] bg-surface p-2.5 text-primary no-underline md:rounded-card md:p-4;
+    }
+
+    .project-card__media {
+        @apply block min-h-32 w-full rounded-[14px] object-cover md:rounded-2xl;
+    }
+
+    .project-card__play {
+        @apply flex size-14 items-center justify-center rounded-pill bg-surface text-primary;
+    }
+
+    .project-card__media.dotsd {
+        @apply flex aspect-video items-center justify-center;
+    }
+
+    .project-card__body {
+        @apply flex flex-col gap-2 px-1.5 pt-3.5 pb-1.5 md:px-2 md:pt-4;
+    }
+
+    .project-card__category {
+        @apply font-mono text-xs tracking-[.08em] text-accent uppercase;
+    }
+
+    .project-card__title {
+        @apply text-lg leading-[1.2] font-semibold md:text-[22px];
+    }
+}
+
+/* Contacts: map, address column and form card. */
+@layer components {
+    .contact-map-wrap {
+        @apply mx-auto w-full max-w-[1320px] px-3 pt-2 md:px-6;
+    }
+
+    .contact-map-wrap #map {
+        @apply h-[260px] overflow-hidden rounded-[20px] md:h-[380px] md:rounded-[28px];
+    }
+
+    .contact-section {
+        @apply mx-auto flex w-full max-w-[1320px] flex-col gap-8 px-3 pt-8 pb-14 md:flex-row md:flex-wrap md:items-start md:gap-12 md:px-6 md:pt-16 md:pb-30;
+    }
+
+    .contact-address {
+        @apply flex flex-col gap-6 not-italic md:flex-[0_1_360px];
+    }
+
+    .contact-address__name {
+        @apply flex flex-col gap-1.5 text-base leading-[1.6] text-ink-750 md:text-[17px];
+
+        strong {
+            @apply font-semibold text-primary;
+        }
+    }
+
+    .contact-address__list {
+        @apply m-0 flex flex-col border-t border-ink-300;
+
+        > a,
+        > div {
+            @apply flex min-h-11 items-center justify-between gap-4 border-b border-ink-300 py-4 text-primary no-underline;
+        }
+
+        dt {
+            @apply font-mono text-xs text-ink-500 uppercase;
+        }
+
+        dd {
+            @apply m-0 text-right;
+        }
+    }
+
+    .contact-card,
+    .contact-body {
+        @apply min-w-0 rounded-[20px] bg-surface p-5 md:flex-[1_1_620px] md:rounded-[28px] md:p-10;
+    }
+
+    .contact-alert {
+        @apply mb-5 flex items-start gap-3 rounded-2xl px-4 py-3.5 text-[15px] md:px-[18px];
+
+        p,
+        ul {
+            @apply m-0 list-none p-0;
+        }
+    }
+
+    .contact-alert--success {
+        @apply bg-feedback-success text-feedback-success-foreground;
+    }
+
+    .contact-alert--error {
+        @apply border border-accent bg-feedback-error text-feedback-error-foreground;
+    }
+
+    .contact-form {
+        @apply grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5;
+
+        .contact-form__wide {
+            @apply md:col-span-2;
+        }
+
+        label {
+            @apply mb-2 block font-mono text-xs tracking-[.06em] text-ink-500 uppercase;
+        }
+
+        input.form-control,
+        textarea {
+            @apply min-h-[52px] w-full rounded-[14px] border border-ink-300 bg-surface px-4 text-base text-primary;
+        }
+
+        textarea {
+            @apply py-3.5;
+        }
+
+        .text-danger {
+            @apply mt-1 block text-sm text-[#D71921];
+        }
+    }
+
+    .contact-form__product {
+        @apply rounded-2xl bg-page px-[18px] py-3.5 text-[15px] text-ink-750 md:col-span-2;
+
+        mark {
+            @apply rounded-md bg-surface-inverse px-2 py-0.5 text-surface-inverse-foreground;
+        }
+    }
+
+    .contact-form__privacy {
+        @apply rounded-[14px] bg-page px-4 py-3.5 text-sm leading-normal text-ink-750;
+
+        label {
+            @apply m-0 inline font-sans text-sm tracking-normal text-ink-750 normal-case;
+        }
+
+        a {
+            @apply text-ink-750 underline underline-offset-4;
+        }
+
+        .form-check {
+            @apply flex items-start gap-3;
+        }
+
+        input[type='checkbox'] {
+            @apply mt-1 size-[18px] shrink-0;
+        }
+    }
+
+    .contact-form__actions {
+        @apply flex justify-end;
+    }
+}

@@ -1,0 +1,19 @@
+{
+	"_comment": "Cart line quantity corrections shared by ProductPresenter::limitQuantity() (ProductQuantityLimitsTest) and useQuantityStepper.validateQuantity() (useQuantityStepper.test.js), so the server and the Vue stepper keep one rule.",
+	"cases": [
+		{ "min": 6, "max": 12, "step": 3, "quantity": 1, "expected": 6 },
+		{ "min": 6, "max": 12, "step": 3, "quantity": 6, "expected": 6 },
+		{ "min": 6, "max": 12, "step": 3, "quantity": 7, "expected": 9 },
+		{ "min": 6, "max": 12, "step": 3, "quantity": 9, "expected": 9 },
+		{ "min": 6, "max": 12, "step": 3, "quantity": 12, "expected": 12 },
+		{ "min": 6, "max": 12, "step": 3, "quantity": 15, "expected": 12 },
+		{ "min": 3, "max": 20, "step": 2, "quantity": 4, "expected": 4 },
+		{ "min": 3, "max": 20, "step": 2, "quantity": 5, "expected": 6 },
+		{ "min": 5, "max": 1000, "step": 5, "quantity": 7, "expected": 10 },
+		{ "min": 1, "max": 10, "step": 6, "quantity": 9, "expected": 10 },
+		{ "min": 1, "max": 10, "step": 6, "quantity": 7, "expected": 10 },
+		{ "min": 1, "max": 10, "step": 6, "quantity": 5, "expected": 6 },
+		{ "min": 4, "max": 4, "step": 3, "quantity": 2, "expected": 4 },
+		{ "min": 4, "max": 4, "step": 3, "quantity": 9, "expected": 4 }
+	]
+}

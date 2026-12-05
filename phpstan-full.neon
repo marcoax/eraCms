@@ -1,0 +1,9 @@
+# "Full" config: the phpstan.neon rules WITHOUT phpstan-baseline.neon, to inspect
+# the errors frozen in the baseline.
+# Run with: composer analyse:full
+includes:
+    - vendor/larastan/larastan/extension.neon
+parameters:
+    paths:
+        - app/
+    level: 6

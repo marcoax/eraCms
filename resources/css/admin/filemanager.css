@@ -1,0 +1,79 @@
+/* Media Library picker (mockup 7b): fullscreen on mobile; metadata opens in a nested bottom sheet. */
+@layer components {
+    .modal-dialog.filemanager-dialog {
+        @apply inset-0 m-auto h-dvh max-h-dvh w-full max-w-none translate-none overflow-hidden rounded-none border-input bg-card shadow-[0_30px_80px_rgba(0,0,0,.35)] md:h-[min(860px,calc(100dvh-56px))] md:w-[calc(100%-80px)] md:max-w-[1200px] md:rounded-[16px];
+    }
+    .filemanager-header {
+        @apply flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2.5 border-b border-input px-4 pt-[max(.5rem,env(safe-area-inset-top))] pb-3 md:flex-nowrap md:py-3.5 md:pr-3.5 md:pl-6;
+    }
+    /* The details column follows the dialog width, so the gallery keeps room for tiles on tablets. */
+    .filemanager-library {
+        @apply grid h-full min-h-0 min-w-0 max-md:bg-background md:grid-cols-[minmax(0,1fr)_clamp(260px,32%,380px)];
+    }
+    .filemanager-grid {
+        @apply grid min-h-0 grid-cols-3 content-start gap-1.5 overflow-y-auto pb-1 md:grid-cols-[repeat(auto-fill,minmax(130px,1fr))] md:gap-3;
+    }
+    .filemanager-tile {
+        @apply flex min-h-[44px] w-full min-w-0 cursor-pointer flex-col gap-1.5 text-card-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:cursor-wait aria-disabled:opacity-60 max-md:rounded-lg max-md:aria-pressed:outline-3 max-md:aria-pressed:-outline-offset-3 max-md:aria-pressed:outline-primary md:rounded-[10px] md:border-[1.5px] md:border-input md:bg-card md:p-1.5 md:hover:border-primary md:aria-pressed:border-primary md:aria-pressed:bg-accent;
+    }
+    /* Desktop only: on mobile, delete lives in the details sheet and the corner holds the radio. */
+    .filemanager-tile-delete {
+        @apply absolute top-2.5 right-2.5 flex size-7 cursor-pointer items-center justify-center rounded-[7px] bg-white/90 text-xs text-[#6c6c70] transition-colors hover:text-destructive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring max-md:hidden;
+    }
+    /* Mobile: a radio on every tile; desktop: a check on the selected one. */
+    .filemanager-check {
+        @apply absolute top-1.5 flex items-center justify-center rounded-full text-[11px] text-primary-foreground max-md:right-1.5 max-md:size-6 max-md:border-2 max-md:border-white max-md:bg-black/25 max-md:shadow-[0_1px_3px_rgba(0,0,0,.25)] md:left-1.5 md:hidden md:size-[22px] md:bg-primary md:shadow-[0_0_0_2px_#fff];
+    }
+    .filemanager-check > i {
+        @apply max-md:hidden;
+    }
+    [aria-pressed='true'] .filemanager-check {
+        @apply flex bg-primary;
+    }
+    [aria-pressed='true'] .filemanager-check > i {
+        @apply inline-block;
+    }
+    .filemanager-ext {
+        @apply absolute bottom-1.5 left-1.5 rounded-sm bg-white/90 px-1.5 font-mono text-[10px] font-medium uppercase text-[#1c1c1e] md:hidden;
+    }
+    .filemanager-details {
+        @apply flex min-h-0 min-w-0 flex-col overflow-hidden bg-background text-card-foreground md:border-l md:border-input max-md:z-[20003] max-md:top-auto max-md:bottom-0 max-md:left-0 max-md:h-[78dvh] max-md:max-h-[78dvh] max-md:w-full max-md:max-w-none max-md:translate-x-0 max-md:rounded-t-[20px] max-md:rounded-b-none max-md:border-0 max-md:bg-card;
+    }
+    .modal-backdrop:has(+ .filemanager-details) {
+        @apply z-[20002];
+    }
+    .filemanager-footer {
+        @apply flex shrink-0 flex-col items-stretch gap-2.5 border-t border-input bg-card px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(0,0,0,.06)] md:flex-row md:items-center md:gap-2 md:px-5 md:py-3 md:shadow-none;
+    }
+    .filemanager-action {
+        @apply gap-2 font-medium tracking-normal normal-case h-[48px] rounded-[10px] md:h-[38px] md:rounded-lg;
+    }
+    .filemanager-insert {
+        @apply px-[18px] max-md:flex-1;
+    }
+    .filemanager-reset {
+        @apply inline-flex h-[38px] cursor-pointer items-center justify-center gap-2 rounded-lg px-3.5 font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring max-md:size-[48px] max-md:shrink-0 max-md:rounded-[10px] max-md:border max-md:border-input max-md:px-0;
+    }
+    .filemanager-details-toggle {
+        @apply inline-flex h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-muted px-3 text-[13.5px] font-medium text-foreground;
+    }
+    .filemanager-dialog :is(button,a)[aria-disabled='true'] {
+        @apply cursor-wait opacity-60;
+    }
+}
+
+/* The server form has viewport-based column utilities; this narrow panel needs stacked fields. */
+@layer utilities {
+    .filemanager-metadata .cssRow {
+        @apply min-w-0 grid-cols-1 gap-x-0 gap-y-1.5;
+    }
+    .filemanager-metadata .cssRow > div {
+        @apply col-span-full min-w-0 w-full items-stretch justify-start text-left;
+    }
+    .filemanager-metadata .form-label {
+        @apply mb-0;
+    }
+    .filemanager-metadata :is(input.form-control, select.form-select, button[type='submit']) {
+        @apply min-h-[44px];
+    }
+}

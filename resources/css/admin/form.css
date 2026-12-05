@@ -1,0 +1,189 @@
+@layer components {
+    .form-label {
+        @apply mb-2 inline-block text-[13px] font-medium;
+    }
+
+    .form-text {
+        @apply mt-1 block text-[0.875em] text-muted-foreground;
+    }
+
+    .form-control,
+    .form-select {
+        @apply block min-h-[38px] w-full rounded-md border border-input bg-card px-3 py-1.5 text-base leading-normal text-foreground max-lg:min-h-[44px];
+    }
+
+    .form-control::placeholder {
+        @apply text-muted-foreground;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        @apply border-ring ring-3 ring-ring/25 outline-none;
+    }
+
+    :is(.form-control, .form-select):is(.error, .invalid, .is-invalid, [aria-invalid='true']) {
+        @apply border-destructive;
+    }
+
+    :is(.form-control, .form-select):is(.error, .invalid, .is-invalid, [aria-invalid='true']):focus {
+        @apply ring-destructive/25;
+    }
+
+    .form-control[readonly] {
+        @apply bg-muted text-muted-foreground;
+    }
+
+    .form-control:disabled,
+    .form-select:disabled,
+    fieldset:disabled :is(.form-control, .form-select) {
+        @apply cursor-not-allowed bg-muted text-muted-foreground opacity-65;
+    }
+
+    textarea.form-control {
+        @apply min-h-[6em];
+    }
+
+    .form-control-sm {
+        @apply min-h-0 px-2 py-1 text-[0.875em];
+    }
+
+    .form-select {
+        @apply cursor-pointer appearance-none pr-8;
+        /* Chevron drawn with the token colour, so it follows the theme. */
+        background-image:
+            linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+            linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+        background-repeat: no-repeat;
+        background-position:
+            calc(100% - 1.1rem) 55%,
+            calc(100% - 0.8rem) 55%;
+        background-size: 0.3rem 0.3rem;
+    }
+
+    .form-select[multiple],
+    .form-select[size]:not([size='1']) {
+        @apply pr-3;
+        background-image: none;
+    }
+
+    .form-check {
+        @apply flex items-center gap-2;
+    }
+
+    .form-check-input {
+        @apply relative size-[1.1em] shrink-0 cursor-pointer appearance-none rounded-sm border border-muted-foreground bg-card;
+    }
+
+    .form-check-input[type='radio'] {
+        @apply rounded-full;
+    }
+
+    .form-check-input:checked {
+        @apply border-primary bg-primary;
+    }
+
+    /* The SVG is only an alpha mask: the tick takes its colour from the token. */
+    .form-check-input[type='checkbox']:checked::before {
+        content: '';
+        @apply absolute inset-0 bg-primary-foreground;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .form-check-input[type='radio']:checked {
+        background-image: radial-gradient(circle, var(--primary-foreground) 25%, transparent 30%);
+    }
+
+    .form-check-input:focus-visible {
+        @apply outline-2 outline-offset-2 outline-ring;
+    }
+
+    .form-check-input:disabled {
+        @apply cursor-not-allowed opacity-50;
+    }
+
+    .form-check-input:disabled + .form-check-label {
+        @apply cursor-not-allowed opacity-50;
+    }
+
+    .form-check-label {
+        @apply cursor-pointer;
+    }
+
+    /* A boolean field as a row with a switch (`switch` in the field spec). */
+    .switch-row {
+        @apply col-span-12 flex min-h-[44px] cursor-pointer items-center justify-between gap-4 rounded-md border border-input bg-card px-4 py-2.5 text-sm font-medium text-foreground;
+    }
+
+    /* Track and knob sized like the list switch; the off track keeps 3:1 against the card. */
+    .form-switch {
+        @apply relative h-[24px] w-[40px] shrink-0 cursor-pointer appearance-none rounded-full bg-muted-foreground/80 transition-colors md:h-[20px] md:w-[36px] dark:bg-muted-foreground;
+    }
+
+    .form-switch::before {
+        content: '';
+        @apply absolute top-[2px] left-[2px] size-[20px] rounded-full bg-card shadow-sm transition-transform md:size-[16px];
+    }
+
+    .form-switch:checked {
+        @apply bg-primary;
+    }
+
+    .form-switch:checked::before {
+        @apply translate-x-[16px];
+    }
+
+    .form-switch:focus-visible {
+        @apply outline-2 outline-offset-2 outline-ring;
+    }
+
+    .input-group {
+        @apply relative flex w-full items-stretch;
+    }
+
+    .input-group > :is(.form-control, .form-select) {
+        @apply relative min-w-0 flex-1;
+    }
+
+    .input-group-text {
+        @apply flex items-center rounded-md border border-input bg-muted px-3 py-2 text-center whitespace-nowrap text-muted-foreground;
+    }
+
+    .input-group > :not(:first-child) {
+        @apply -ml-px rounded-l-none;
+    }
+
+    .input-group > :not(:last-child) {
+        @apply rounded-r-none;
+    }
+
+    .input-group > :is(.form-control, .form-select):focus {
+        @apply z-10;
+    }
+
+    .form-file {
+        @apply relative;
+    }
+
+    .form-file > input[type='file'] {
+        @apply sr-only;
+    }
+
+    .form-file > input[type='file']:is(:focus-visible, .has-focus) + label {
+        @apply outline-2 outline-offset-2 outline-ring;
+    }
+}
+
+/* Viewport-based form columns need stacked labels inside the narrower SEO column. */
+@layer utilities {
+    .seo-fields .cssRow {
+        @apply min-w-0 grid-cols-1 gap-x-0 gap-y-1.5;
+    }
+
+    .seo-fields .cssRow > div {
+        @apply col-span-full min-w-0 items-stretch text-left;
+    }
+
+    .seo-fields .switch-row {
+        @apply rounded-none border-0 bg-transparent px-0;
+    }
+}

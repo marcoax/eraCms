@@ -1,0 +1,24 @@
+/* card */
+.card {
+    @apply bg-card rounded-md border-1 border-gray-200 hover:shadow-lg hover:border-gray-300;
+}
+
+.card__cart {
+    @apply bg-card rounded-md border-0 md:border-1 border-gray-200 hover:border-gray-300;
+}
+
+.card-title {
+    @apply text-xl font-bold mb-5;
+}
+
+.card-body {
+    @apply px-5 py-5;
+}
+
+.card-text {
+    @apply text-base font-normal mb-5;
+}
+
+.card-button {
+    @apply text-base font-normal mt-5 mb-3;
+}

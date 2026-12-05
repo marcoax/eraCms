@@ -1,0 +1,11 @@
+    #[Test]
+    public function it_validates_required_fields(): void
+    {
+        $this->actingAs($this->adminUser, 'admin');
+
+        $response = $this->post(route('admin_store', ['section' => '{{ section }}']), []);
+
+        $response->assertSessionHasErrors([{{ requiredKeys }}]);
+        $this->assertDatabaseCount('{{ table }}', 0);
+    }
+

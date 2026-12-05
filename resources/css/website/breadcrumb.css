@@ -1,0 +1,17 @@
+.page-breadcrumb {
+    @apply flex  items-end;
+}
+
+.page-breadcrumb__item {
+    @apply font-bold text-lg lg:text-4xl pl-1 lg:pl-1;
+}
+
+.page-breadcrumb__item + .page-breadcrumb__item {
+    @apply font-normal text-base lg:text-lg pl-2 lg:pl-2;
+}
+
+.page-breadcrumb__item + .page-breadcrumb__item:before {
+    display: inline-block;
+    padding-right: .4rem;
+    content: "/";
+}

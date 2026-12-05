@@ -1,0 +1,55 @@
+
+.social-login {
+  margin: 0;
+
+  &-header {
+
+  }
+
+  &-title {
+    font-size: 1rem;
+    position: relative;
+    padding: 1em 3.5em;
+    letter-spacing: .1em;
+    line-height: 1em;
+    transition: all .3s ease-in-out;
+    display: inline-block;
+
+    &:after, &:before {
+      content: "";
+      position: absolute;
+      display: block;
+      height: 1px;
+      width: 4em;
+      top: 50%;
+      background-color: white;
+    }
+
+    &:before {
+      left: -1.25rem;
+    }
+
+    &:after {
+      right: -1.25rem;
+    }
+  }
+
+  &-item {
+    margin-bottom: 1rem;
+  }
+
+}
+
+.btn-social {
+  border: 1px solid #e1dfdf;
+  background-color: transparent;
+  outline: none;
+  border-radius: 3px;
+  padding: 0.4rem 2rem;
+  font-weight: 600;
+
+  &:hover {
+    background-color: #000;
+    color: #fff;
+  }
+}

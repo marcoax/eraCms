@@ -1,0 +1,9 @@
+{
+  "locales": ["it", "en"],
+  "guidelines": "config/eraCms/admin/seo.md",
+  "commands": {
+    "list": ["php", "artisan", "seo:pages"],
+    "show": ["php", "artisan", "seo:page"],
+    "apply": ["php", "artisan", "seo:apply"]
+  }
+}

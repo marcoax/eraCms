@@ -1,0 +1,60 @@
+# =============================================================================
+#  eraCms · Frontend Dependency Security Gate (pnpm)
+#  Location: .github/workflows/frontend-security.yml
+#
+#  Purpose: blocks a PR when JS dependencies have known vulnerabilities
+#  (pnpm audit) or the production build breaks. The pnpm/Vite counterpart of
+#  composer-security.yml.
+#
+#  It covers dependency security and the frontend build only. Code analysis
+#  (ESLint, types) and repository posture are separate layers.
+# =============================================================================
+
+name: Frontend Security
+
+on:
+  pull_request:
+    branches: [main]
+    paths:                  # only when the PR changes dependencies
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+  schedule:
+    - cron: '23 6 * * 1'      # every Monday: catches new advisories on existing dependencies
+  workflow_dispatch:        # manual run from the Actions tab
+
+permissions:
+  contents: read            # least privilege: read the code only
+
+jobs:
+  pnpm-audit:
+    name: JS · pnpm audit & build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # No "version" input: pnpm/action-setup reads the exact version from the
+      # package.json "packageManager" field, keeping local and CI versions aligned.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22       # pnpm 11 needs Node 22+
+          cache: pnpm
+
+      # --frozen-lockfile fails when pnpm-lock.yaml does not match package.json,
+      # like "npm ci".
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The security gate: fails on high or critical vulnerabilities.
+      - name: pnpm audit
+        run: pnpm audit --audit-level=high
+
+      # The build must produce public/build/ without errors.
+      - name: Build assets (Vite)
+        run: pnpm run build

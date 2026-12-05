@@ -1,0 +1,136 @@
+/* News list and detail, direction A "Dot Matrix chiaro". */
+
+@layer components {
+    .news-breadcrumb {
+        @apply flex min-w-0 flex-wrap gap-2 font-mono text-[11px] tracking-[.08em] text-ink-600 uppercase md:gap-2.5 md:text-xs;
+
+        a {
+            @apply text-ink-600 no-underline hover:text-accent;
+        }
+    }
+
+    .news-meta {
+        @apply font-mono text-[11px] text-ink-600 md:text-xs;
+    }
+
+    .news-chip {
+        @apply inline-flex min-h-11 shrink-0 items-center rounded-pill bg-surface px-4 font-mono text-[13px] text-primary no-underline hover:text-accent md:px-[18px];
+
+        &[aria-current] {
+            @apply bg-surface-inverse text-surface-inverse-foreground hover:text-surface-inverse-foreground;
+        }
+    }
+
+    .news-chip-outline {
+        @apply border border-ink-200 bg-transparent px-3.5;
+    }
+
+    /* Mobile: one scrolling row, bleeding to the screen edge; desktop: wrapping chips beside the title. */
+    .news-tag-filter {
+        @apply -mx-3 flex w-[calc(100%+1.5rem)] gap-2 overflow-x-auto px-3 md:mx-0 md:w-auto md:flex-wrap md:overflow-visible md:px-0;
+    }
+
+    .news-card {
+        @apply flex items-center gap-3.5 rounded-[20px] bg-surface p-3 text-primary no-underline md:flex-col md:items-stretch md:gap-4 md:rounded-card md:p-4;
+    }
+
+    .news-card__image {
+        @apply block size-[104px] shrink-0 rounded-[14px] object-cover md:aspect-[16/10] md:size-auto md:w-full md:rounded-2xl;
+    }
+
+    .news-card__excerpt {
+        @apply hidden text-[15px] leading-normal text-ink-700 md:line-clamp-2;
+    }
+
+    .news-card-featured {
+        @apply flex-col items-stretch rounded-card md:flex-row md:items-center md:gap-8 md:rounded-card-lg;
+    }
+
+    .news-card-featured__image {
+        @apply block aspect-[16/10] w-full rounded-2xl object-cover md:aspect-video md:w-auto md:min-w-0 md:flex-[1_1_560px] md:rounded-[20px];
+    }
+
+    .news-card-featured__excerpt {
+        @apply line-clamp-2 text-[15px] leading-[1.55] text-ink-700 md:line-clamp-3 md:text-[17px] md:leading-[1.6];
+    }
+
+    .news-card-featured > div {
+        @apply md:flex-[1_1_380px];
+    }
+
+    .news-hero {
+        @apply aspect-[4/3] w-full rounded-[20px] object-cover md:aspect-[21/9] md:rounded-card-lg;
+    }
+
+    .news-latest {
+        @apply flex flex-col rounded-card bg-surface p-5 lg:w-[340px] lg:shrink-0 md:p-6;
+    }
+
+    .news-latest__item {
+        @apply flex items-center gap-3 border-t border-ink-100 py-3.5 text-primary no-underline md:items-start md:gap-3.5 md:py-4;
+    }
+
+    .news-latest__image {
+        @apply block size-16 shrink-0 rounded-xl object-cover md:size-[72px];
+    }
+
+    .pagination-pills {
+        @apply flex justify-center gap-1.5 px-5 pb-8 font-mono text-sm md:gap-2 md:pb-14;
+    }
+
+    .pagination-pill {
+        @apply flex size-11 items-center justify-center rounded-pill text-primary no-underline hover:text-accent;
+    }
+
+    .pagination-pill-arrow {
+        @apply border border-ink-200;
+    }
+}
+
+/* Keep card headings in the editorial typeface and let the card gap set their spacing. */
+.news-card__title {
+    @apply m-0 font-sans line-clamp-3 text-[17px] leading-[1.3] font-semibold group-hover:text-accent md:text-[21px] md:leading-[1.25];
+}
+
+.news-card-featured__title {
+    @apply m-0 font-sans text-[26px] leading-[1.15] font-semibold tracking-[-.02em] group-hover:text-accent md:text-[40px] md:leading-[1.1];
+}
+
+/* Unlayered, like typography.css: utilities cannot override its h1/h2 sizes and margins. */
+.news-title {
+    @apply m-0 text-[22px] leading-[1.12] font-semibold tracking-[-.02em] md:text-[56px] md:leading-[1.05] md:tracking-[-.03em];
+}
+
+/* CMS rich text: free HTML from the editor and the page blocks. */
+.news-body {
+    @apply text-[17px] leading-[1.7] text-ink-850 md:text-lg md:leading-[1.75];
+
+    p {
+        @apply mt-0 mb-[18px] md:mb-5;
+    }
+
+    &:has(+ .page-blocks .blocks-item) > :last-child {
+        @apply mb-3;
+    }
+
+    h2,
+    h3 {
+        @apply mt-8 mb-3 font-sans font-semibold tracking-[-.01em] text-primary md:mt-10 md:mb-4;
+    }
+
+    h2 {
+        @apply text-[23px] md:text-[28px];
+    }
+
+    h3 {
+        @apply text-xl md:text-[22px];
+    }
+
+    img {
+        @apply my-6 h-auto w-full rounded-2xl md:my-8 md:rounded-[20px];
+    }
+
+    a {
+        @apply text-primary underline underline-offset-2 hover:text-accent;
+    }
+}

@@ -1,0 +1,12 @@
+/* Selectable pill wrapping a visually hidden radio or checkbox: media categories, attribute values. */
+@layer components {
+    .chip {
+        @apply relative inline-flex h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-input bg-card px-3.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:border-primary hover:text-foreground sm:h-9 any-pointer-coarse:h-[44px];
+        @apply has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground;
+        @apply has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring;
+    }
+
+    .chip-soft {
+        @apply has-checked:bg-accent has-checked:text-primary;
+    }
+}

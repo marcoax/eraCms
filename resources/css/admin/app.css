@@ -1,0 +1,157 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './theme.css';
+@import './button.css';
+@import './form.css';
+@import './card.css';
+@import './badge.css';
+@import './chip.css';
+@import './alert.css';
+@import './table.css';
+@import './dropdown.css';
+@import './modal.css';
+@import './media.css';
+@import './filemanager.css';
+@import './combinations.css';
+@import './vendor.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Side gutter of every admin page: dashboard, list and edit content, and their action bar. */
+@utility px-page {
+    @apply px-[16px] md:px-[32px];
+}
+
+/* Blade, Vue and TypeScript rendered by the admin. */
+@source "../../views/admin";
+@source "../../views/components/admin";
+@source "../../views/components/ui";
+@source "../../views/components/impersonation-banner.blade.php";
+@source "../../views/shared";
+@source "../../../app/eraCms/Domain/Store/resources/views/admin";
+@source "../../js/admin";
+@source "../../js/components/admin";
+@source "../../js/components/BaseComponent";
+
+/* PHP that emits classes: grid values in Models, Decorators, Form value objects, list config. */
+@source "../../../app/Models";
+@source "../../../app/eraCms/Admin";
+@source "../../../app/View/Components/Admin";
+@source "../../../app/eraCms/Tools/ValueObject/Form";
+@source "../../../config/eraCms/admin";
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-success-soft: var(--success-soft);
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-highlight: var(--highlight);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-overlay: var(--overlay);
+
+    --font-mono: var(--font-mono);
+    --shadow-modal: var(--shadow-modal);
+
+    /* Scale around `--radius` (8px): sm 6, md 8, lg 10, xl 12. */
+    --radius-sm: calc(var(--radius) - 2px);
+    --radius-md: var(--radius);
+    --radius-lg: calc(var(--radius) + 2px);
+    --radius-xl: calc(var(--radius) + 4px);
+
+    --breakpoint-sm: 36rem;
+
+    /* Login mosaic: each tile lights up once per cycle; the page sets `--mosaic-duration` and staggers the delays. */
+    --animate-mosaic-tile: mosaic-tile var(--mosaic-duration) ease-in-out infinite;
+
+    @keyframes mosaic-tile {
+        0%,
+        11%,
+        100% {
+            background-color: color-mix(in oklab, var(--primary-foreground) 12%, transparent);
+            color: var(--primary-foreground);
+            scale: 1;
+        }
+
+        3%,
+        8% {
+            background-color: var(--card);
+            color: var(--primary);
+            scale: 1.12;
+        }
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    html {
+        @apply text-[15px] min-[640px]:text-[14px];
+    }
+
+    body {
+        font-family: var(--font-sans);
+        @apply bg-background text-foreground font-normal;
+    }
+
+    [v-cloak] {
+        @apply hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply mt-[1em] mb-[0.5em] leading-[1.2] font-normal text-highlight first:mt-0 last:mb-0;
+    }
+
+    h1 {
+        @apply text-[1.75rem];
+    }
+
+    h2 {
+        @apply text-[1.5rem];
+    }
+
+    h3 {
+        @apply text-[1.25rem];
+    }
+
+    h4,
+    h5,
+    h6 {
+        @apply text-base;
+    }
+
+    mark {
+        @apply inline bg-transparent p-0 text-highlight;
+    }
+}

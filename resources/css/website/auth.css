@@ -1,0 +1,108 @@
+.auth-page {
+    & :is(a, button, input):focus-visible {
+        @apply outline-2 outline-offset-2 outline-solid outline-accent;
+    }
+
+    .auth-page-title {
+        @apply m-0 font-display text-5xl leading-none font-extrabold text-balance text-primary md:text-[64px];
+    }
+
+    .auth-page-title--compact {
+        @apply text-4xl md:text-[52px];
+    }
+
+    .auth-page-form {
+        @apply gap-4 md:gap-[18px];
+
+        > :not(:last-child) {
+            margin-block: 0;
+        }
+    }
+
+    label:not(.form-check-label) {
+        @apply mb-1.5 block font-mono text-[11px] font-normal tracking-[.06em] text-ink-600 uppercase md:mb-2 md:text-xs;
+    }
+
+    input.form-control:not([type='hidden']) {
+        @apply m-0 min-h-[50px] rounded-[14px] border border-ink-500 bg-surface px-3.5 text-base text-primary shadow-none md:min-h-[52px] md:px-4;
+
+        &::placeholder {
+            color: transparent;
+        }
+
+        &:is(.is-invalid, .error) {
+            @apply border-accent bg-feedback-error;
+        }
+    }
+
+    .input-group {
+        input.form-control {
+            @apply rounded-e-none;
+        }
+
+        .input-group-text {
+            @apply rounded-e-[14px] border-ink-500 bg-surface;
+        }
+    }
+
+    .form-check {
+        @apply m-0 flex flex-wrap items-start gap-x-2.5 gap-y-1 p-0;
+
+        input[type='checkbox'] {
+            @apply m-0 mt-0.5 size-[18px] shrink-0 accent-primary;
+        }
+
+        label {
+            @apply flex-1 text-[15px];
+        }
+
+        .text-danger {
+            @apply basis-full;
+        }
+    }
+
+    .login-form-support {
+        @apply flex-row flex-wrap items-center justify-between p-0;
+    }
+
+    .auth-page-submit {
+        @apply min-h-[54px] w-full cursor-pointer rounded-pill border-0 bg-surface-inverse px-4 py-2 text-base font-semibold text-surface-inverse-foreground hover:bg-ink-850 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .auth-page-secondary:hover {
+        @apply bg-page text-primary;
+    }
+
+    .social-login-title {
+        @apply m-0 grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3 p-0 font-mono text-[11px] text-ink-600 uppercase;
+
+        &::before,
+        &::after {
+            content: '';
+            @apply static h-px w-full bg-ink-150;
+        }
+    }
+
+    .social-login-item {
+        @apply m-0 grid grid-cols-1 gap-3;
+
+        a.btn-social {
+            @apply inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-pill border border-ink-150 bg-surface px-4 py-2 text-[15px] font-medium text-primary normal-case hover:bg-page;
+        }
+    }
+}
+
+.auth-box-title {
+    @apply mb-6;
+}
+
+.auth-box-content {
+    @apply rounded border border-gray-200 hover:shadow-lg hover:border-gray-300 p-5 md:p-10 md:px-6;
+}
+.login-box-title {
+    @apply mb-6;
+}
+
+.login-box-content {
+    @apply rounded border border-gray-200 hover:shadow-lg hover:border-gray-300 p-5 md:p-10 md:px-6;
+}

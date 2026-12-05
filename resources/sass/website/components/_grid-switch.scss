@@ -1,0 +1,13 @@
+.grid-switch{
+  &-item{
+    background-color: #F5F5F5;
+    border-radius:0.5rem;
+    padding:1rem;
+    :hover{
+      cursor: hand;
+    }
+    &.active{
+      color:$color-accent;
+    }
+  }
+}

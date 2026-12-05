@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./resources/*"],
+      "@js/*": ["./resources/js/assets/*"],
+      "@components/*": ["./resources/js/components/*"],
+      "@composable/*": ["./resources/js/composable/*"],
+      "@types/*": ["./resources/js/components/types/*"],
+      "@website/*": ["./resources/js/components/website/*"]
+    }
+  }
+}

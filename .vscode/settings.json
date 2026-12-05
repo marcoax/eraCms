@@ -1,0 +1,23 @@
+{
+  "[vue]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint",
+    "editor.formatOnSave": true
+  },
+  "eslint.format.enable": true,
+
+  // Tailwind CSS IntelliSense: pin the v4 entrypoint instead of letting the
+  // extension auto-discover it. Auto-discovery globs every stylesheet in the
+  // workspace and flags our legacy SCSS entrypoints (they open with a relative
+  // or `~` @import) as candidate v4 configs, then rejects them with
+  // "requires a preprocessor and is not supported by Tailwind CSS v4.0".
+  // The SCSS tree is a separate Bootstrap 5 pipeline that never uses Tailwind.
+  // Setting this makes the extension load projects from these settings and
+  // skip the workspace scan entirely.
+  "tailwindCSS.experimental.configFile": {
+    "resources/css/website/app.css": [
+      "resources/views/**",
+      "resources/js/**",
+      "resources/css/**"
+    ]
+  }
+}

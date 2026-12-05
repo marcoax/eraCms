@@ -1,0 +1,97 @@
+/*  colors	*/
+$color-background: white;
+$color-text: #333;
+$color-text-contrast: white; // used in contrast with primary and secondary color
+
+$color-primary: $color-text;
+$color-secondary: oklch(0.18 0 0);
+
+/* $theme-colors */
+$primary: $color-primary;
+$secondary: $color-secondary;
+$success: #08a643;
+$info: #21756e;
+$warning: #ffc107;
+$danger: #dc3545;
+$blue: #0d6efd ;
+$light:#f8f9fa;
+$dark:#212529;
+$white:#ffff;
+
+/* $custom-color */
+$color-accent: #e6695a;
+$color: $color-text;
+$color-2: #333;
+$color-3: #fff;
+$color-4: #BFB1AC;
+$color-5: #EBE6E5;
+$color-6: oklch(0.18 0 0);
+
+$color-price-discount: #08a643;
+
+/*	font families	*/
+$font-family-text: "Inter", sans-serif;
+$font-family-title: "Doto", monospace;
+$font-family-subtitle: 'Space Mono', monospace;
+$font-family-icons: 'Font Awesome 5 Free';
+
+/*	borders 	*/
+$border-width: 1px;
+$border-color: $color-4;
+$border-radius: 3px;
+
+/*	grid	*/
+$grid-space: 30px;
+
+/*	navbar 	*/
+$navbar-trigger: 'lg';
+$navbar-height-mobile: 60px;
+$navbar-height-content-mobile: 30px;
+$navbar-height-logo-mobile: 40px;
+$navbar-height: 110px;
+$navbar-height-content: 50px;
+$navbar-height-logo: 70px;
+
+$navbar-height-padding-mobile: calc(($navbar-height-mobile - $navbar-height-logo-mobile) / 2);
+@if ($navbar-height-content-mobile > $navbar-height-logo-mobile) {
+  $navbar-height-padding-mobile: calc(($navbar-height-mobile - $navbar-height-content-mobile) / 2);
+}
+
+$navbar-height-padding: calc(($navbar-height - $navbar-height-logo) / 2);
+@if ($navbar-height-content > $navbar-height-logo) {
+  $navbar-height-padding: calc(($navbar-height - $navbar-height-content) / 2);
+}
+
+$navbar-width-padding-mobile: calc($grid-space / 2);
+$navbar-width-padding: calc($grid-space / 2);
+
+$navbar-color: $color-text;
+$navbar-background: $color-background;
+
+/*	navbar items	*/
+$navbar-item-padding: 0px;
+$navbar-item-margin: 1.2rem;
+
+$navbar-item-color: $color-text;
+$navbar-item-background: transparent;
+$navbar-item-color-hover: $color-accent;
+$navbar-item-background-hover: transparent;
+$navbar-item-color-active: $color-accent;
+$navbar-item-background-active: transparent;
+
+
+/*	forms	*/
+$form-control-background: $color-background;
+$form-control-border-color: $color-4;
+$form-control-border-color-focus: $color-primary;
+$form-control-placeholder-color: $color-4;
+
+/*	buttons	*/
+$button-hover-mix: 25%;
+$button-active-mix: 50%;
+
+/*	misc	*/
+$social-button-size: 35px;
+$table-border-width :0px;
+$table-body-row-odd: $color-3;
+$table-body-row-even: darken(white, 3);

@@ -1,0 +1,28 @@
+.document-list {
+  &-thumbnail{
+    padding:2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    @include media-breakpoint-up(lg) {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    gap:2.25rem;
+    &:hover{
+      opacity:0.9;
+
+    }
+  }
+
+  &-thumbnail-content {
+    display: grid;
+    grid-template-columns: 30px auto;
+    gap:0.5rem;
+    padding: 0.75rem;
+    text-align: left;
+    align-items: center;
+    &-description {
+      font-size: 0.8rem;
+    }
+  }
+
+}

@@ -1,0 +1,189 @@
+@layer components {
+    .btn {
+        @apply inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 border rounded-md text-center align-middle font-normal uppercase no-underline;
+        min-width: 3em;
+        height: 3em;
+        padding: 0.5em 1em;
+        font-size: 1em;
+        line-height: 2em;
+        letter-spacing: 0.1em;
+    }
+
+    .btn > i {
+        font-size: 1.2em;
+        width: 1.2em;
+        height: 1em;
+        line-height: 1em;
+    }
+
+    .btn:focus-visible,
+    .btn-check:focus-visible + .btn,
+    .btn-close:focus-visible {
+        @apply outline-2 outline-offset-2 outline-ring;
+    }
+
+    .btn:disabled,
+    .btn.disabled,
+    fieldset:disabled .btn,
+    .btn-check:disabled + .btn {
+        @apply pointer-events-none cursor-not-allowed opacity-65 shadow-none;
+    }
+
+    .btn-sm {
+        @apply tracking-normal;
+        font-size: 0.8em;
+    }
+
+    .btn-lg {
+        font-size: 1.2em;
+    }
+
+    .btn-primary {
+        @apply border-primary bg-primary text-primary-foreground;
+        --btn-color: var(--primary);
+        --btn-foreground: var(--primary-foreground);
+    }
+
+    .btn-secondary {
+        @apply border-secondary bg-secondary text-secondary-foreground;
+        --btn-color: var(--secondary);
+        --btn-foreground: var(--secondary-foreground);
+    }
+
+    .btn-default {
+        @apply border-muted-foreground bg-muted-foreground text-card;
+        --btn-color: var(--muted-foreground);
+        --btn-foreground: var(--card);
+    }
+
+    .btn-success {
+        @apply border-success bg-success text-success-foreground;
+        --btn-color: var(--success);
+        --btn-foreground: var(--success-foreground);
+    }
+
+    .btn-info {
+        @apply border-info bg-info text-info-foreground;
+        --btn-color: var(--info);
+        --btn-foreground: var(--info-foreground);
+    }
+
+    .btn-warning {
+        @apply border-warning bg-warning text-warning-foreground;
+        --btn-color: var(--warning);
+        --btn-foreground: var(--warning-foreground);
+    }
+
+    .btn-danger {
+        @apply border-destructive bg-destructive text-destructive-foreground;
+        --btn-color: var(--destructive);
+        --btn-foreground: var(--destructive-foreground);
+    }
+
+    .btn-login {
+        @apply h-[44px] w-full gap-2.5 border-primary bg-primary font-medium tracking-normal text-primary-foreground normal-case;
+        --btn-color: var(--primary);
+        --btn-foreground: var(--primary-foreground);
+    }
+
+    /* Hover moves the fill away from its text colour (white text darkens it, dark text lightens it), so contrast never drops. */
+    :is(.btn-primary, .btn-secondary, .btn-default, .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-login, .btn-outline-danger):is(:hover, :active, .active) {
+        --btn-hover: color-mix(in oklch, var(--btn-color), oklch(from var(--btn-foreground) round(1 - l, 1) 0 0) 15%);
+        background-color: var(--btn-hover);
+        border-color: var(--btn-hover);
+    }
+
+    /* a near-background fill cannot move further from its text: the hover shows on the border */
+    .btn-secondary:is(:hover, :active, .active) {
+        @apply border-input bg-secondary;
+    }
+
+    /* A selected option is a soft accent, quieter than the primary action. */
+    .btn-default.active {
+        @apply border-input bg-accent font-semibold text-accent-foreground;
+    }
+
+    .btn-default.active:is(:hover, :active) {
+        @apply border-input bg-accent;
+    }
+
+    /* Delete in a list: red border and text on a neutral fill; the red fill is kept for the final confirmation. */
+    .btn-outline-danger {
+        @apply border-destructive bg-card text-destructive;
+        --btn-color: var(--destructive);
+        --btn-foreground: var(--destructive-foreground);
+    }
+
+    .btn-outline-danger:is(:hover, :active, .active) {
+        @apply text-destructive-foreground;
+    }
+
+    .btn-outline {
+        @apply border-border bg-card text-foreground;
+    }
+
+    .btn-outline:is(:hover, :active, .active) {
+        @apply border-muted-foreground;
+    }
+
+    :is(.btn-new, .btn-outline) {
+        @apply h-[38px] gap-2 px-4 font-medium tracking-normal normal-case max-md:h-[44px] any-pointer-coarse:h-[44px];
+    }
+
+    /* The admin list header buttons, "New" and "Export", keep only their icon below 768px. */
+    .action-bar :is(.btn-new, .btn-outline) {
+        @apply max-md:w-[44px] max-md:px-0;
+    }
+
+    .action-bar .btn-outline.dropdown-toggle::after {
+        @apply max-md:hidden;
+    }
+
+    .btn-outline-toggle {
+        @apply border-input bg-card text-muted-foreground;
+    }
+
+    .btn-check:checked + .btn-outline-toggle,
+    .btn-outline-toggle:is(:active, .active) {
+        @apply bg-accent font-semibold text-accent-foreground;
+    }
+
+    .btn-check {
+        @apply sr-only;
+    }
+
+    .btn-group {
+        @apply relative inline-flex align-middle;
+    }
+
+    .btn-group > .btn:has(~ .btn) {
+        @apply rounded-r-none;
+    }
+
+    .btn-group > .btn ~ .btn {
+        @apply -ml-px rounded-l-none;
+    }
+
+    .btn-group > .btn:is(:hover, :focus-visible, :active),
+    .btn-group > .btn-check:focus-visible + .btn {
+        @apply relative z-10;
+    }
+
+    .btn-circle {
+        @apply size-[45px] min-w-0 rounded-full p-0 text-[15px] tracking-normal sm:size-[55px] sm:text-[18px];
+    }
+
+    .btn-list {
+        @apply sm:h-[55px] sm:text-[18px];
+    }
+
+    .btn-close {
+        @apply inline-flex size-[1em] cursor-pointer items-center justify-center rounded-md p-0 opacity-50 hover:opacity-75;
+    }
+
+    .btn-close::before {
+        content: '\00d7';
+        font-size: 1.5em;
+        line-height: 1;
+    }
+}

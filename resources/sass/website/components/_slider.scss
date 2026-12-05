@@ -1,0 +1,121 @@
+
+/*
+ |--------------------------------------------------------------------------
+ | OVERRIDE SWIPER CSS
+ |--------------------------------------------------------------------------
+*/
+.swiper-wrapper {
+  padding-bottom: 1.5rem;
+}
+
+.swiper-horizontal > .swiper-pagination-bullets,
+.swiper-pagination-custom,
+.swiper-pagination-fraction {
+  bottom: 0 !important;
+}
+
+.swiper-horizontal > .swiper-pagination-bullets .swiper-pagination-bullet {
+  margin: 0 4px;
+}
+
+.swiper-button-prev, .swiper-button-next {
+  outline: none;
+}
+
+.swiper-pagination-bullet {
+  width: 12px !important;
+  height: 12px !important;
+  display: inline-block;
+  border-radius: 100%;
+  background: #000 !important;
+  opacity: 0.1;
+  outline: none;
+  &-active {
+    background: #e6695a !important;
+    opacity: 1;
+    outline: none;
+  }
+}
+
+.swiper-button-prev,.swiper-button-next{
+  color:#BFB1AC;
+}
+
+.swiper-pagination-bullet-active {
+
+}
+/*
+ |--------------------------------------------------------------------------
+ | HEADER CAROUSEL
+ |--------------------------------------------------------------------------
+*/
+
+.header-carousel {
+  .swiper-wrapper {
+    padding-bottom: 0;
+  }
+  .swiper-button-prev, .swiper-button-next {
+    display: none;
+    color: var(--color-white);
+    @media (min-width: 768px) { /* md breakpoint */
+      display: block;
+    }
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+}
+
+.swiper-slide {
+  position: relative;
+}
+
+/*
+ |--------------------------------------------------------------------------
+ | PRODUCT  CAROUSEL
+ |--------------------------------------------------------------------------
+*/
+.product-carousel {
+  .swiper-wrapper {
+    padding-bottom: 34px;
+    @media (min-width: 1024px) {
+      padding-bottom: 0;
+    }
+  }
+  .swiper-slide-product {
+    width: 240px;
+    height: auto;
+  }
+  .swiper-pagination-bullet {
+    width: 6px !important;
+    height: 6px !important;
+    margin: 0 3px !important;
+    border-radius: 3px;
+    background: var(--color-ink-300) !important;
+    opacity: 1;
+    transition: width .2s;
+  }
+  .swiper-pagination-bullet-active {
+    width: 18px !important;
+    background: var(--color-surface-inverse) !important;
+  }
+}
+
+/*
+ |--------------------------------------------------------------------------
+ | PRODUCT  CAROUSEL
+ |--------------------------------------------------------------------------
+*/
+.page-carousel {
+  .page-carousel-swiper-pagination {
+    bottom: 0.5rem !important;
+  }
+  .swiper-pagination-bullet {
+
+    &-active {
+      background: #BFB1AC;
+      opacity: 1;
+      outline: none;
+    }
+  }
+}

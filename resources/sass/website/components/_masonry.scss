@@ -1,0 +1,71 @@
+.widgets-masonry {
+  > .row {
+    margin: 0;
+  }
+}
+
+/* clear fix */
+.grid:after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+/* ---- .grid-item ---- */
+.grid-sizer,
+.grid-item {
+  width: 100%;
+  color: #fff;
+  float: left;
+  padding: 0.375rem;
+  @media (min-width: 768px) { padding: 0.5rem; }
+  @media (min-width: 768px) { /* md breakpoint */
+    width: 50%;
+  }
+  @media (min-width: 1024px) { /* lg breakpoint */
+    width: 33.333%;
+  }
+
+  &.items {
+    &__card {
+      border: 0 solid rgba(0, 0, 0, 0.25);
+
+      &:hover img {
+        opacity: 0.5;
+      }
+
+      .card-body {
+        flex: 1 1 auto;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .card-title {
+        font-weight: bold;
+        font-size: 1.1rem;
+        margin: 0;
+        color: oklch(0.18 0 0);
+      }
+
+      .card-code {
+        font-size: 1rem;
+        margin-bottom: 0.25rem;
+      }
+
+    }
+  }
+}
+
+.grid-item--width2 {
+  width: 100%;
+  @media (min-width: 1024px) { /* lg breakpoint */
+    width: 66%;
+  }
+}
+
+.grid-item--width3 {
+  width: 100%;
+  @media (min-width: 1024px) { /* lg breakpoint */
+    width: 99%;
+  }
+}

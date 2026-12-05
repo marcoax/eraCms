@@ -1,0 +1,157 @@
+/* Home page, direction A "Dot Matrix chiaro". */
+
+@layer base {
+    body.home {
+        background-color: var(--color-page);
+    }
+}
+
+@layer components {
+    .dots {
+        background-color: var(--color-dots);
+        background-image: radial-gradient(var(--color-dots-dot) 1.2px, transparent 1.3px);
+        background-size: 14px 14px;
+    }
+
+    .dotsd {
+        background-color: var(--color-dots-inverse);
+        background-image: radial-gradient(var(--color-dots-inverse-dot) 1.2px, transparent 1.3px);
+        background-size: 14px 14px;
+    }
+
+    .home-container {
+        @apply mx-auto w-full max-w-[1320px] px-3 md:px-6;
+    }
+
+    .home-section {
+        @apply px-0 pt-0 pb-16 lg:pb-30;
+    }
+
+    body.home .home-section {
+        @apply lg:pb-20;
+    }
+
+    .eyebrow {
+        @apply m-0 font-mono text-[11px] tracking-[.12em] uppercase md:text-xs;
+    }
+
+    .dot-bullet {
+        @apply inline-block size-2 shrink-0 rounded-full bg-accent;
+    }
+
+    .counter-number {
+        @apply font-display text-[44px] leading-none font-extrabold md:text-7xl;
+    }
+
+    .counter-title {
+        @apply text-[13px] text-ink-750 md:text-base;
+    }
+}
+
+/* Unlayered, like typography.css: utilities cannot override its h1/h2 sizes and margins. */
+.home-title-hero,
+.home-title-display,
+.home-title-display-sm,
+.home-title-display-lg {
+    @apply m-0 font-display font-extrabold;
+}
+
+.home-title-hero {
+    @apply text-5xl leading-[.95] md:text-[88px];
+}
+
+.home-title-display {
+    @apply text-4xl leading-[1.05] md:text-[56px];
+}
+
+.home-title-display-sm {
+    @apply text-[30px] leading-[1.05] md:text-[44px];
+}
+
+.home-title-display-lg {
+    @apply text-[40px] leading-none md:text-[64px];
+}
+
+.home-title-sans {
+    @apply m-0 font-sans text-[28px] leading-[1.1] font-semibold tracking-[-.02em] md:text-[44px];
+}
+
+/* Unlayered, like button.css, so the pill overrides `.btn` added by <x-website.ui.button>. */
+.btn-pill {
+    @apply inline-flex items-center justify-center rounded-pill px-7 py-4 text-base font-semibold normal-case outline-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+}
+
+.btn-pill-light {
+    @apply bg-white text-primary hover:bg-accent hover:text-white;
+}
+
+.btn-pill-accent {
+    @apply bg-accent text-white hover:bg-white hover:text-primary;
+}
+
+.btn-pill-outline {
+    @apply border border-primary px-6 py-3.5 font-medium text-primary hover:bg-primary hover:text-white;
+}
+
+.btn-pill-outline-light {
+    @apply border border-white/50 font-medium text-white hover:bg-white hover:text-primary;
+}
+
+/* Tag block: the CMS description is free HTML, so its links and list items become chips. */
+.home-tags {
+    @apply text-base text-ink-750;
+
+    ul {
+        @apply m-0 flex list-none flex-wrap gap-2 p-0 md:gap-2.5;
+    }
+
+    a,
+    li {
+        @apply inline-flex min-h-11 items-center rounded-pill bg-page px-4 py-3 font-mono text-[13px] text-primary no-underline md:px-5 md:text-sm;
+    }
+
+    /* A chip holding a link: the link carries the padding, so the whole chip is its touch target. */
+    li:has(> a) {
+        @apply p-0;
+    }
+
+    li a {
+        @apply bg-transparent;
+    }
+
+    a:hover {
+        @apply text-accent;
+    }
+}
+
+.btn-see-all {
+    @apply inline-flex min-h-11 items-center gap-1.5 rounded-pill px-0 py-3 font-mono text-xs font-normal text-primary uppercase outline-0 after:content-['→'] hover:text-accent md:border md:border-primary md:px-6 md:py-3.5 md:font-sans md:text-base md:font-medium md:normal-case md:after:content-none md:hover:bg-primary md:hover:text-white;
+}
+
+.coming-soon {
+    @apply relative isolate grid min-h-svh grid-rows-[1fr_auto_1fr] justify-items-center gap-6 bg-cover bg-center px-6 py-5 text-center md:py-7;
+
+    &::before {
+        content: '';
+        @apply absolute inset-0 -z-10 bg-black/70;
+        background-image: radial-gradient(rgb(255 255 255 / 18%) 1px, transparent 1.5px);
+        background-size: 14px 14px;
+    }
+}
+
+.coming-soon-content {
+    @apply row-start-2 grid justify-items-center gap-6;
+}
+
+.coming-soon-label {
+    @apply m-0 inline-flex w-fit items-center gap-3 rounded-pill bg-surface px-5 py-3 font-mono text-sm leading-tight font-normal tracking-widest text-primary uppercase;
+
+    &::before {
+        content: '';
+        @apply size-2 shrink-0 rounded-full bg-accent;
+    }
+}
+
+.coming-soon-copyright {
+    @apply row-start-3 m-0 self-end font-mono text-xs text-white;
+}

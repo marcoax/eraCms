@@ -1,0 +1,100 @@
+<?php
+
+namespace Tests\Feature\Admin;
+
+{{ imports }}
+
+class {{ entity }}AdminTest extends TestCase
+{
+    use RefreshDatabase;
+    use WithoutMiddleware;
+
+    private AdminUser $adminUser;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->adminUser = AdminUser::factory()->create();
+        $role = Role::factory()->create(['name' => {{ role }}, 'level' => 10]);
+        $this->adminUser->roles()->attach($role);
+    }
+
+    #[Test]
+    public function it_can_display_the_{{ table }}_list(): void
+    {
+        $this->actingAs($this->adminUser, 'admin');
+
+        $response = $this->get(route('admin_list', ['section' => '{{ section }}']));
+
+        $response->assertOk();
+    }
+
+    #[Test]
+    public function it_can_display_the_create_form(): void
+    {
+        $this->actingAs($this->adminUser, 'admin');
+
+        $response = $this->get(route('admin_create', ['section' => '{{ section }}']));
+
+        $response->assertOk();
+    }
+
+    #[Test]
+    public function it_can_store_a_{{ snake }}(): void
+    {
+        $this->actingAs($this->adminUser, 'admin');
+{{ arrangements }}
+        $response = $this->post(route('admin_store', ['section' => '{{ section }}']), [
+{{ storePayload }}
+            'is_active' => 1,
+        ]);
+
+        $response->assertRedirect();
+        $this->assertDatabaseHas('{{ table }}', [
+{{ storeMarker }}
+        ]);
+    }
+
+{{ validationTest }}    #[Test]
+    public function it_can_display_the_edit_form(): void
+    {
+        $this->actingAs($this->adminUser, 'admin');
+
+        $record = {{ entity }}::factory()->create();
+
+        $response = $this->get(route('admin_edit', ['section' => '{{ section }}', 'id' => $record->id]));
+
+        $response->assertOk();
+    }
+
+    #[Test]
+    public function it_can_update_a_{{ snake }}(): void
+    {
+        $this->actingAs($this->adminUser, 'admin');
+
+        $record = {{ entity }}::factory()->create(['is_active' => true]);
+
+        $response = $this->post(route('admin_update', ['section' => '{{ section }}', 'id' => $record->id]), [
+{{ updatePayload }}
+            'is_active' => 0,
+        ]);
+
+        $response->assertRedirect();
+        $this->assertDatabaseHas('{{ table }}', [
+            'id' => $record->id,
+{{ updateMarker }}            'is_active' => 0,
+        ]);
+    }
+
+    #[Test]
+    public function it_can_delete_a_{{ snake }}(): void
+    {
+        $this->actingAs($this->adminUser, 'admin');
+
+        $record = {{ entity }}::factory()->create();
+
+        $this->deleteJson(route('admin.api.delete', ['section' => '{{ section }}', 'id' => $record->id]));
+
+        $this->assertDatabaseMissing('{{ table }}', ['id' => $record->id]);
+    }
+}

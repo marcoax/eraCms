@@ -1,0 +1,10 @@
+<?php
+
+namespace App\eraCms\Builders;
+
+use App\Models\{{ entity }};
+
+/**
+ * @extends EraCmsBuilder<{{ entity }}>
+ */
+class {{ entity }}Builder extends EraCmsBuilder {}

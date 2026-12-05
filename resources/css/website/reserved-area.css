@@ -1,0 +1,232 @@
+.reserved-area {
+    @apply m-0 p-0;
+
+    & :is(a, button, input):focus-visible {
+        @apply outline-2 outline-offset-2 outline-solid outline-accent;
+    }
+}
+
+.reserved-area-title {
+    @apply m-0 min-w-0 font-display text-[40px] leading-none font-extrabold break-words text-primary md:text-[64px];
+}
+
+.reserved-area-back {
+    @apply inline-flex min-h-6 items-center font-mono text-[11px] tracking-[.12em] text-accent uppercase no-underline md:text-xs;
+}
+
+.reserved-area-nav {
+    a,
+    button {
+        @apply flex min-h-11 w-full cursor-pointer items-center justify-center rounded-pill px-1 py-2 text-center font-mono text-xs text-primary uppercase no-underline hover:bg-page md:px-[18px] md:text-[13px];
+    }
+
+    button {
+        @apply text-ink-600;
+    }
+
+    a[aria-current='page'] {
+        @apply bg-surface-inverse text-surface-inverse-foreground hover:bg-ink-850;
+    }
+}
+
+.reserved-profile-card {
+    @apply grid min-w-0 gap-4 rounded-[24px] bg-surface p-5 md:flex md:flex-wrap md:items-start md:gap-12 md:rounded-[28px] md:p-9;
+
+    > header {
+        @apply md:flex-[0_1_320px] md:gap-3;
+    }
+
+    > :not(header) {
+        @apply min-w-0 md:flex-[1_1_560px];
+    }
+
+    .auth-page-form {
+        @apply md:gap-5;
+    }
+
+    h2 {
+        @apply m-0 font-sans text-xl font-semibold text-primary md:text-2xl;
+    }
+
+    header p {
+        @apply m-0 text-[15px] text-ink-600;
+    }
+
+    .auth-page-submit.reserved-profile-submit {
+        @apply min-h-[52px] px-8 text-[15px] md:w-auto;
+    }
+
+    .filepond--root {
+        @apply m-0 rounded-pill focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent;
+
+        .filepond--panel-root {
+            @apply border-0 bg-transparent;
+        }
+
+        .filepond--drop-label {
+            @apply min-h-11 rounded-pill border border-ink-500 bg-surface;
+
+            label {
+                @apply m-0 text-primary;
+            }
+        }
+    }
+}
+
+.reserved-orders {
+    @apply p-0 lg:rounded-[28px] lg:bg-surface lg:p-7;
+}
+
+.reserved-orders-heading {
+    @apply m-0 font-sans text-[28px] font-semibold;
+
+    @variant max-lg {
+        @apply sr-only;
+    }
+}
+
+.reserved-orders-search {
+    @apply flex min-h-12 w-full items-center gap-2.5 rounded-pill border border-ink-500 bg-surface px-4 lg:w-[320px];
+
+    &:focus-within {
+        @apply outline-2 outline-offset-2 outline-solid outline-accent;
+    }
+
+    input:focus-visible {
+        outline: none;
+    }
+}
+
+.reserved-orders-table {
+    thead th {
+        @apply px-3 py-3 font-mono text-[11px] font-normal tracking-[.06em] text-ink-600 uppercase;
+    }
+
+    .reserved-order-reference,
+    .reserved-order-total {
+        @apply font-mono text-sm font-bold break-words tabular-nums;
+    }
+
+    .reserved-order-date {
+        @apply whitespace-nowrap text-ink-600;
+    }
+
+    .reserved-order-total {
+        @apply text-right;
+    }
+
+    .reserved-order-payment-status {
+        @apply inline-block rounded-pill px-2.5 py-1 font-mono text-[11px] lg:text-xs;
+    }
+
+    .reserved-order-action {
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-pill border border-ink-500 px-2.5 py-1.5 text-center text-sm text-primary no-underline hover:bg-page lg:px-3 lg:text-[13px];
+    }
+
+    .reserved-order-view {
+        @apply border-surface-inverse bg-surface-inverse text-surface-inverse-foreground hover:bg-ink-850;
+    }
+
+    .reserved-order-resend {
+        @apply size-11 shrink-0 text-base;
+    }
+
+    @variant lg {
+        tbody :is(th, td) {
+            @apply border-t border-ink-150 px-3 py-[18px] align-middle;
+        }
+    }
+
+    @variant max-lg {
+        @apply block;
+
+        thead {
+            @apply sr-only;
+        }
+
+        tbody {
+            @apply grid gap-3;
+        }
+
+        tbody tr {
+            @apply grid min-w-0 items-center gap-x-2 gap-y-3 rounded-[20px] bg-surface p-[18px] text-sm;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+        }
+
+        .reserved-order-reference {
+            @apply col-span-2;
+        }
+
+        .reserved-order-payment {
+            @apply col-start-3 row-start-1 justify-self-end;
+        }
+
+        .reserved-order-products {
+            @apply text-ink-600;
+        }
+
+        .reserved-order-discount {
+            @apply hidden;
+        }
+
+        .reserved-order-actions {
+            @apply col-span-full;
+        }
+
+        .reserved-order-action:not(.reserved-order-resend) {
+            @apply flex-1;
+        }
+    }
+}
+
+.reserved-order-detail {
+    @apply grid gap-3 md:gap-4;
+
+    .reserved-order-block {
+        @apply min-w-0 rounded-[20px] bg-surface p-4 md:rounded-[24px] md:p-5;
+    }
+
+    .reserved-order-label {
+        @apply m-0 font-mono text-[11px] font-normal tracking-[.08em] text-ink-600 uppercase md:text-xs;
+    }
+
+    .reserved-order-value {
+        @apply m-0 text-sm leading-relaxed break-words md:text-[15px];
+    }
+
+    .reserved-order-mono {
+        @apply font-mono tabular-nums;
+    }
+
+    .reserved-order-columns {
+        @apply grid divide-y divide-ink-150 p-1 md:grid-cols-2 md:divide-y-0 xl:grid-cols-4 xl:divide-x;
+
+        > div {
+            @apply grid content-start gap-2 px-3 py-4 md:gap-2.5 md:px-5 md:py-5;
+        }
+    }
+
+    .reserved-order-status {
+        @apply inline-block rounded-pill px-3 py-1.5 font-mono text-[11px] md:px-3.5 md:py-2 md:text-xs;
+    }
+
+    .reserved-order-items {
+        @apply m-0 list-none p-0;
+
+        > li {
+            @apply grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 border-b border-ink-150 py-3.5 last:border-b-0 md:grid-cols-[minmax(0,1fr)_80px_120px_140px] md:items-baseline md:py-[18px];
+        }
+    }
+
+    .reserved-order-items-head {
+        @apply hidden px-0 font-mono text-[11px] tracking-[.06em] text-ink-600 uppercase md:grid md:grid-cols-[minmax(0,1fr)_80px_120px_140px] md:pb-3;
+    }
+
+    .reserved-order-totals {
+        @apply grid gap-2.5 text-sm md:ml-auto md:max-w-[420px] md:gap-3 md:border-t md:border-ink-150 md:pt-5 md:text-[15px];
+
+        > div {
+            @apply flex justify-between gap-3;
+        }
+    }
+}

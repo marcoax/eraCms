@@ -1,0 +1,61 @@
+.ken-burns {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 560px;
+  @media (min-width: 768px) { /* md breakpoint */
+    height: 620px;
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    // The top band keeps the home bar, transparent over the hero, readable.
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 40%), transparent 140px),
+      linear-gradient(to top, rgb(0 0 0 / 70%), rgb(0 0 0 / 20%) 50%, transparent);
+    pointer-events: none;
+  }
+  section {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 996px;
+    padding: 24px;
+    pointer-events: none; // stacked slides must not block the visible slide's button
+    @media (min-width: 768px) {
+      padding: 48px;
+    }
+  }
+  .btn-pill {
+    pointer-events: auto;
+    margin-top: 12px;
+    @media (min-width: 768px) {
+      margin-top: 20px;
+    }
+  }
+  .background {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+}
+.ken-burns .background img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

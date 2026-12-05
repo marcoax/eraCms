@@ -1,0 +1,38 @@
+.background-overlay-black {
+  //background-color: rgba(58, 29, 0, 0.49);
+  background-color: rgba(27, 27, 27, 0.99);
+  opacity: 0.7;
+  transition: background 0.3s, border-radius 0.3s, opacity 0.3s;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  position: absolute;
+}
+
+.bg-no-repeat-banner {
+  /* full viewport height */
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 425px;
+  margin-bottom: 560px;
+}
+
+.background-overlay {
+  background-color: rgba(58, 29, 0, 0.49);
+  //background-color: rgba(27, 27, 27, 0.77);
+  opacity: 0.7;
+  transition: background 0.3s, border-radius 0.3s, opacity 0.3s;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  position: absolute;
+}
+
+.page-banner-info {
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}

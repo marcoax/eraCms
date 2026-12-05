@@ -1,0 +1,208 @@
+// Body.
+$body-bg: $color-background;
+$body-color: $color-text;
+
+// Components
+//
+// Define common padding and border radius sizes and more.
+
+$grid-gutter-width: $grid-space;
+
+$border-radius-lg: 0;
+$border-radius-sm: 0;
+
+// Links
+$link-color: $color-text;
+$link-decoration: none;
+$link-hover-color: $color-text;
+$link-hover-decoration: none;
+
+// Typography
+$font-family-base: $font-family-text;
+// stylelint-enable value-keyword-case
+
+$font-size-base: 1rem; // Assumes the browser default, typically `16px`
+$font-size-sm: $font-size-base * 0.9;
+$font-size-lg: $font-size-base * 0.95;
+
+$line-height-base: 1.4;
+
+$h1-font-size: $font-size-base * 2.5 !default;
+$h2-font-size: $font-size-base * 2 !default;
+$h3-font-size: $font-size-base * 1.6 !default;
+$h4-font-size: $font-size-base * 1.3 !default;
+$h5-font-size: $font-size-base * 1.1 !default;
+$h6-font-size: $font-size-base !default;
+
+$headings-font-family: $font-family-title;
+$headings-font-weight: 700;
+$headings-color: $color-accent;
+
+$hr-border-color: $border-color;
+$hr-border-width: $border-width;
+
+
+// Buttons + Forms
+
+$input-btn-padding-y: 0.75rem !default;
+$input-btn-padding-x: 1rem !default;
+$input-btn-font-family: null !default;
+
+$input-btn-focus-width: 0;
+
+$input-btn-padding-y-sm: 0.5rem !default;
+$input-btn-padding-x-sm: 0.5rem !default;
+
+$input-btn-padding-y-lg: 0.5rem !default;
+$input-btn-padding-x-lg: 0.5rem !default;
+
+// Buttons
+$btn-padding-y: 2rem !default;
+$btn-padding-x: 2rem !default;
+$btn-border-width: 3px;
+$btn-font-weight: 400;
+
+$btn-box-shadow: none;
+$btn-active-box-shadow: none;
+$btn-block-spacing-y: 0.5rem;
+
+// Allows for customizing button radius independently from global border radius
+$btn-border-radius: 5px;
+$btn-border-radius-lg: $border-radius-lg;
+$btn-border-radius-sm: $border-radius-sm;
+
+// Forms
+
+$input-padding-y: 0.5rem;
+$input-padding-x: 0.75rem;
+
+$label-margin-bottom: 0.5em;
+
+$input-bg: $form-control-background;
+$input-disabled-bg: mix(black, $form-control-background, 20%);
+$input-color: $body-color;
+$input-border-color: $form-control-border-color;
+$input-box-shadow: none;
+
+$input-border-radius: $border-radius !default;
+$input-border-radius-lg: $border-radius-lg !default;
+$input-border-radius-sm: $border-radius-sm !default;
+
+$input-focus-bg: $input-bg;
+$input-focus-border-color: $form-control-border-color-focus;
+$input-placeholder-color: $form-control-placeholder-color;
+
+//$input-height-border: $input-border-width * 2 !default;
+
+$form-text-margin-top: 0;
+$form-group-margin-bottom: $grid-gutter-width;
+
+$input-group-addon-border-color: $color-4;
+$input-group-addon-padding-y: 0.5rem;
+$input-group-addon-padding-x: 0.75rem;
+
+
+// Pagination
+
+$pagination-padding-y: .375rem;
+$pagination-padding-x: .75rem;
+$pagination-padding-y-sm: .25rem;
+$pagination-padding-x-sm: .5rem;
+$pagination-padding-y-lg: .75rem;
+$pagination-padding-x-lg: 1.5rem;
+
+//$pagination-color:                  $gray-700;
+$pagination-bg: $white;
+$pagination-border-width: $border-width;
+$pagination-border-radius: $border-radius;
+$pagination-margin-start: -$pagination-border-width;
+//$pagination-border-color:           $gray-300;
+
+$pagination-focus-color: $link-hover-color;
+//$pagination-focus-bg:               $gray-200;
+//$pagination-focus-box-shadow:       $input-btn-focus-box-shadow;
+$pagination-focus-outline: 0;
+
+
+$pagination-hover-color: $white;
+$pagination-hover-bg:  $color-4;
+$pagination-hover-border-color: $color-4;
+
+$pagination-active-color: $white;
+$pagination-active-bg:   $color-4;
+$pagination-active-border-color: $pagination-active-bg;
+
+//$pagination-disabled-color:         $gray-600;
+$pagination-disabled-bg: $white;
+//$pagination-disabled-border-color:  $gray-300;
+
+$pagination-transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+
+$pagination-border-radius-sm: $border-radius-sm;
+$pagination-border-radius-lg: $border-radius-lg;
+//TABLES
+$table-cell-padding-y: .5rem;
+$table-cell-padding-x: .5rem;
+$table-cell-padding-y-sm: .25rem;
+$table-cell-padding-x-sm: .25rem;
+$table-border-width: 1px;
+$table-accent-bg: $light;
+
+
+// Theme colors.
+$theme-colors: (
+        "primary": $primary,
+        "secondary": $secondary,
+        "success": $success,
+        "info": $info,
+        "warning": $warning,
+        "danger": $danger,
+        "light": $light,
+        "dark": $dark,
+        'accent': $color-accent,
+        'color-2': $color-2,
+        'color-3': $color-3,
+        'color-4': $color-4,
+        'color-5': $color-5,
+        'color-6': $color-6,
+);
+
+$grid-breakpoints: (
+        xs: 0,
+        sm: 576px,
+        md: 768px,
+        lg: 992px,
+        xl: 1200px,
+        xxl: 1400px
+);
+
+$container-max-widths: (
+        sm: 540px,
+        md: 720px,
+        lg: 960px,
+        xl: 1140px,
+        xxl: 1360px
+);
+
+
+$spacer: 2rem !default;
+$spacers: (
+        0: 0,
+        1: calc(2rem / 4),
+        2: calc(2rem / 2),
+        3: $spacer,
+        4: $spacer * 1.5,
+        5: $spacer * 3,
+        6: ($spacer * 3.5),
+        7: ($spacer * 4),
+        8: ($spacer * 4.5),
+        10: ($spacer * 5),
+        15: ($spacer * 7.5),
+        20: ($spacer * 10),
+        25: ($spacer * 1.25),
+);
+
+
+
+
+

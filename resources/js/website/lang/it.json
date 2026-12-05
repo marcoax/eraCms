@@ -1,0 +1,310 @@
+{
+  "store":{
+    "price_rules": {
+      "line_full_total": "Prezzo pieno"
+    },
+    "product":
+    {
+      "available": "Available",
+      "code": "Codice",
+      "price": "Prezzo",
+      "sku": "SKU/Codice",
+      "on_sale": "In Saldo",
+      "category": "Categoria",
+      "all_categories": "Tutte le categorie",
+      "layout": { "list": "Lista", "grid": "Griglia" },
+      "choose_an_option": "Seleziona una opzione",
+      "out_of_stock": "Non disponibile",
+      "title": "Nome",
+      "image": "immagine",
+      "product": "Articolo",
+      "search_by": "Nome o codice"
+    },
+    "cart":
+    {
+      "checkout": "Visualizza Carrello",
+      "continue": "Continua",
+      "confirm": "Conferma Dati",
+      "optional": "optional",
+      "title": "Il mio carrello",
+      "total": "Totale",
+      "empty": "Il carrello \u00e8 vuoto",
+      "buy": "Checkout",
+      "show_detail": "mostra dettagli",
+      "number_of_items": "Articoli",
+      "with_tax": "Iva Incl.",
+      "without_tax": "Senza Iva",
+      "back": "Torna allo store",
+      "table":
+      {
+        "code": "Codice",
+        "name": "Prodotto",
+        "quantity": "Quantit\u00e0",
+        "price": "Prezzo",
+        "total": "Totale",
+        "actions": "Azioni",
+        "note": "Note"
+      },
+      "step":
+      {
+        "next_payment": "Prossimo Step: Pagamento & Spedizione",
+        "next_send": "Prossimo Step: Acquista ",
+        "next_confirm": "Prossimo Step: Conferma Dati ",
+        "shipping_and_payment": "Pagamento & Spedizione",
+        "edit": "Modifica",
+        "edit_address": "Modifica Indirizzi",
+        "edit_payment_method": "Modifica pagamento",
+        "edit_shipping_and_payment": "Modifica"
+      }
+    },
+    "shipping":
+    {
+      "disclaimer": "Consegna gratuita in Italia , 7 euro Europa,per le altre nazioni contattaci",
+      "free_label": "Gratuita",
+      "free": "Spedizione gratuita",
+      "free_from": "Spedizione gratuita per ordini superiori a :AMOUNT",
+      "method": "Metodo di spedizione",
+      
+      "notes":"Inesirisci le tue notte alla spedizione(campo obbligatorio)"
+    },
+    "items":
+    {
+      "add": "Aggiungi al carrello",
+      "are_you_sure_to_remove": "Sei sicuro di voler rimuovere questo articolo dal carrello?",
+      "remove": "Rimuovi dal carrello",
+      "decrease": "Diminuisci quantità",
+      "increase": "Aumenta quantità"
+    },
+    "alerts":
+    {
+      "add_success": "Prodotto aggiunto al carrello",
+      "add_fail": "Impossibile aggiungere il prodotto al carrello",
+      "remove_success": "Prodotto rimosso dal carrello",
+      "remove_fail": "Impossibile rimuovere il prodotto dal carrello",
+      "cart_invalid": "Carrello non valido",
+      "cart_empty": "Il carrello \u00e8 vuoto",
+      "order_success": "Ordine inviato correttamente",
+      "order_fail": "Impossibile inviare l'ordine",
+      "payment_fail": "Pagamento fallito",
+      "payment_already_paid": "Ordine Gi\u00e0 pagato",
+      "payment_success": "Pagamento avvenuto con successo",
+      "payment_cancel": "La tua richiesta di pagamento \u00e8 stato annullata",
+      "shipping_address_invalid": "Indirizzo di spedizione non valido<br> :ERROR",
+      "variant_unavailable": "La variante selezionata non \u00e8 disponibile."
+    },
+    "order":
+    {
+      "are_you_sure_to_duplicate": "Sei sicuro di voler aggiungere  gli articoli di questo ordine al carrello?",
+      "guard": "Per proseguire \u00e8 necessario essere registrati",
+      "success": "Ordine concluso con successo. ",
+      "reference": "Riferimento ordine",
+      "info": "Per qualsiasi informazione ci contatti inserendo nella richiesta il seguente numero ordine:",
+      "number": "Numero d'ordine",
+      "login": "Login",
+      "register": "Crea un nuovo account",
+      "title": "Ordine",
+      "date": "Data",
+      "duplicate": "Riordina articoli",
+      "back": "Torna al carrello",
+      "resume": "Riepilogo prodotti",
+      "addresses": "Indirizzi",
+      "totals": "Riepilogo costi",
+      "confirm": "Invia Ordine",
+      "payment": "Modalit\u00e0 di pagamento",
+      "billing": "Indirizzo di fatturazione",
+      "billing_different_address": "L'indirizzo di fatturazione \u00e8 uguale all'indirizzo di spedizione",
+      "shipping": "Indirizzo di spedizione",
+      "products_cost": "Costo dei prodotti",
+      "shipping_cost": "Spese di spedizione",
+      "tax_amount": "Vat",
+      "tax_next_step": "Calcolate al passo successivo",
+      "registered_user": "Utente Registrato",
+      "registered_user_login_message": "Effettua il login per richiamare i tuoi dati e completare pi\u00f9 velocemente l'acquisto.",
+      "guest_checkout": "Checkout come ospite",
+      "guest_checkout_countinue": "Continua come Ospite",
+      "guest_checkout_message": "Non hai un account? Puoi passare al pagamento senza esserti registrato. Se vuoi, puoi registrarti dopo aver completato l'ordine, cos\u00ec potrai usufruire delle procedure di pagamento pi\u00f9 rapide e controllare tutti i dettagli del tuo acquisto..",
+      "vat_cost": "Iva",
+      "total_cost": "Totale ordine",
+      "items_added_to_cart": "Items added to cart",
+      "discount":
+      {
+        "title": "Coupon sconto",
+        "insert": "Hai un codice di sconto? Inseriscilo qui.",
+        "valid": "Coupon valido: sconto %s",
+        "invalid": "Questo codice non \u00e8 valido.",
+        "add": "Hai un codice di sconto?",
+        "enter": "Inserisci codice di sconto",
+        "apply": "Applica codice di sconto",
+        "delete": "Elimina",
+        "delete_coupon": "Elimina Coupon",
+        "coupon_deleted": "Coupon rimosso dal carrello",
+        "are_you_sure_to_remove": "Sei sicuro di voler annullare il tuo codice di sconto?"
+      }
+    },
+    "payment":
+    {
+      "title": "Esito del pagamento",
+      "pay": "Paga l'ordine",
+      "method": "Metodo di pagamento",
+      "paid": "Pagato",
+      "unpaid": "Non pagato",
+      "back": "Torna all'ordine",
+      "payment_fee": "Questo metodo di pagamento ha un costo aggiuntivo:"
+    },
+    "address":
+    {
+      "fields":
+      {
+        "street": "Via",
+        "number": "Numero civico",
+        "zip_code": "CAP",
+        "city": "Citt\u00e0",
+        "province": "Provincia",
+        "country": "Nazione",
+        "phone": "Telefono",
+        "mobile": "Cellulare",
+        "email": "Email",
+        "vat": "Partita IVA"
+      }
+    },
+    "dashboard":
+    {
+      "orders": "Ordini",
+      "your_orders": "I tuoi ordini",
+      "search_orders": "Cerca per numero ordine",
+      "product_count": "{count} prodotto | {count} prodotti",
+      "orders_empty": "Non ci sono ancora ordini, vai allo shop ",
+      "welcome": "Ciao",
+      "addresses": "Indirizzi",
+      "table":
+      {
+        "products": "Prodotti",
+        "total": "Totale",
+        "payment": "Pagamento",
+        "paid": "Pagato",
+        "date": "Data",
+        "view": "Vedi",
+        "resend_email": "Reinvia email",
+        "reorder": "Riordina",
+        "action": "Azioni"
+      }
+    },
+    "paypal":
+    {
+      "items_total": "Totale prodotti"
+    },
+    "wishlist":
+    {
+      "title": "Wishlist",
+      "empty": "Non ci sono articoli preferiti",
+      "item_add_success": "Articolo aggiunta all lista preferiti",
+      "item_delete_success": "Articolo eliminato ",
+      "add_to_wishlist": "Aggiungi ai preferiti",
+      "sign_in_required": "Accedi per aggiungere questo articolo alla wishlist.",
+      "unavailable": "Non disponibile",
+      "replaced_by": "Sostituito da {code}",
+      "add": "Aggiungi al carrello",
+      "are_you_sure_to_remove": "Vuoi rimuovere questo articolo dalla wishlist?",
+      "items":
+      {
+        "remove": "Rimuovi dai preferiti",
+        "delete": "Elimina"
+      }
+    }
+  },
+  "website":{
+    "all": "Tutti",
+    "cancel": "Annulla",
+    "city": "Citt\u00e0",
+    "company": "Azienda",
+    "cookie": "Cookie Policy",
+    "country": "Nazione",
+    "close": "Chiudi",
+    "download": "SCARICA IL DOCUMENTO",
+    "email": "E-mail",
+    "employer": "Azienda",
+    "follow_us": "Seguici su",
+    "headquarter": "Sede",
+    "home": "Home",
+    "info_request": "Richiesta informazioni",
+    "info": "Info",
+    "message_email": "Messaggio",
+    "more_info": "Leggi",
+    "name": "Nome",
+    "firstname": "Nome",
+    "lastname": "Cognome",
+    "newsletters_placeholder": "Iscriviti alla newsletter",
+    "no_item_found": "Nessun elemento trovato",
+    "password": "Password",
+    "current_password": "Password corrente",
+    "phone": "Telefono",
+    "please_select": "Prego selezionare",
+    "privacy": "Privacy Policy",
+    "read_more": "Continua",
+    "regards": "Cordiali saluti",
+    "save": "Salva",
+    "see": "Vedi",
+    "send": "Invia",
+    "subject": "Oggetto",
+    "support": "repository",
+    "surname": "Cognome",
+    "pagination": "Pagina :x di :y",
+    "simple_pagination": "Pagina :x",
+    "products_view": "Vedi prodotti",
+    "explore": "Espolora",
+    "btn_shop_now": "Shop Now",
+    "btn_get_in_touch_to_find": "Contattaci per maggiori informazioni",
+    "btn_get_in_touch": "Contattaci",
+    "btn_no": "No",
+    "btn_yes": "Si",
+    "search_by": "Cerca per",
+    "view": "Vedi",
+
+    "product":
+    {
+      "download_pdf": "Scarica Scheda",
+      "contact_request": "Richiedi Preventivo",
+      "see_all": "Vedi prodotti",
+      "no_product_found": "Nessun prodotto trovato"
+    },
+    "news":
+    {
+      "latest": "Ultime News",
+      "share_on": "Condividi su"
+    },
+    "paginator":
+    {
+      "next": "Avanti",
+      "previous": "Indietro"
+    },
+    "message":
+    {
+      "contact_feedback": "Grazie per  aver inviato la tua richiesta",
+      "privacy": "Acconsento al trattamento dei dati",
+      "privacy_warning": "Prego selezionare Acconsento al trattamento dei dati",
+      "required_field": "I campi contrassegnati con (*) sono obbligatori",
+      "please_fill_all_required_field": "Prego compilare tutti i campi obbligatori (*)",
+      "product_request": "Richiesta informazioni per il prodotto",
+      "password": "La password deve avere  almeno 8 caratteri e deve contenere lettere maiuscole e minuscole, numeri e caratteri speciali",
+      "cookie": "Questo sito o gli strumenti terzi da questo utilizzati si avvalgono di cookie necessari al funzionamento ed utili alle finalit\u00e0 illustrate nella cookie policy. Se vuoi saperne di pi\u00f9 o negare il consenso a tutti o ad alcuni cookie, consulta la cookie policy. Cliccando su 'Accetto' o proseguendo la navigazione acconsenti all\u2019uso dei cookie.",
+      "cookie_accept": "Accetto",
+      "cookie_more_info": "Maggiori Informazioni"
+    },
+    "mail_message":
+    {
+      "contact": "Nuova richiesta informazioni da",
+      "firm": "Il team eraCms\u00ae",
+      "greeting": "Ciao,",
+      "greeting_admin": "Gentile Amministratore,",
+      "subscribe_newsletter_subject": "Iscrizione alla Newsletter",
+      "subscribe_newsletter_text": "Nuova Iscrizione alla newsletter da:",
+      "subscribe_newsletter_feedback": "Benvenuto nella community eraCms e grazie per esserti iscritto alla nostra newsletter.",
+      "subscribe_newsletter_coupon_message": "Il tuo Welcome Gift Coupon"
+    },
+    "pagetitle":
+    {
+      "privacy": "Privacy Policy"
+    }
+  }
+
+}

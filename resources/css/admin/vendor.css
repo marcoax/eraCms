@@ -1,0 +1,105 @@
+/* Library themes stay compiled; their admin palette follows theme.css.
+   html:root outranks CKEditor's injected :root, including aliases resolved there. */
+html:root {
+    /* Root tokens also reach CKEditor's portalled panels. */
+    --ck-border-radius: var(--radius);
+    --ck-font-face: var(--font-sans);
+    --ck-color-base-background: var(--card);
+    --ck-color-base-foreground: var(--muted);
+    --ck-color-base-border: var(--input);
+    --ck-color-base-text: var(--foreground);
+    --ck-color-base-action: var(--success);
+    --ck-color-base-active: var(--accent);
+    --ck-color-base-active-focus: var(--accent);
+    --ck-color-base-focus: var(--ring);
+    --ck-color-base-error: var(--destructive);
+    --ck-color-focus-border: var(--ring);
+    --ck-color-focus-outer-shadow: var(--ring);
+    --ck-color-focus-disabled-shadow: var(--muted);
+    --ck-color-focus-error-shadow: var(--destructive);
+    --ck-color-button-default-hover-background: var(--secondary);
+    --ck-color-button-default-active-background: var(--secondary);
+    --ck-color-button-on-background: var(--secondary);
+    --ck-color-button-on-hover-background: var(--secondary);
+    --ck-color-button-on-active-background: var(--secondary);
+    --ck-color-button-on-disabled-background: var(--muted);
+    --ck-color-button-on-color: var(--accent);
+    --ck-color-button-action-hover-background: var(--success);
+    --ck-color-button-action-active-background: var(--success);
+    --ck-color-button-action-disabled-background: var(--success-soft);
+    --ck-color-button-action-text: var(--success-foreground);
+    --ck-color-button-save: var(--success);
+    --ck-color-button-cancel: var(--destructive);
+    --ck-color-input-disabled-background: var(--muted);
+    --ck-color-input-disabled-text: var(--muted-foreground);
+    --ck-color-engine-placeholder-text: var(--muted-foreground);
+    --ck-color-link-default: var(--info);
+    --ck-color-split-button-hover-background: var(--secondary);
+    --ck-color-split-button-hover-border: var(--ring);
+    --ck-color-switch-button-off-background: var(--muted-foreground);
+    --ck-color-switch-button-off-hover-background: var(--foreground);
+    --ck-color-switch-button-on-hover-background: var(--success);
+}
+
+.cropper-preview {
+    background-color: var(--card);
+    background-image: conic-gradient(var(--border) 25%, transparent 0 50%, var(--border) 0 75%, transparent 0);
+    background-size: 16px 16px;
+    border: 1px solid var(--foreground);
+}
+
+/* TinyMCE 4 ships only the light `lightgray` skin: in dark mode its chrome follows theme.css.
+   Selectors mirror the skin's own, one class stronger. The content iframe is themed in tinymce-theme.ts. */
+.dark :is(.mce-panel, .mce-menu, .mce-floatpanel.mce-popover, .mce-window, .mce-foot, .mce-tab, .mce-tab:hover, .mce-tab.mce-active),
+.dark :is(.mce-tabs, .mce-tabs + .mce-container-body, div.mce-edit-area) {
+    background: var(--card);
+    border-color: var(--border);
+}
+
+.dark :is(.mce-container, .mce-widget, .mce-reset),
+.dark :is(.mce-container, .mce-widget) *,
+.dark .mce-menubar .mce-menubtn button span,
+.dark :is(.mce-menu-item:hover, .mce-menu-item:focus, .mce-menu-item.mce-selected) :is(*, .mce-text, .mce-ico) {
+    color: var(--foreground);
+    text-shadow: none;
+}
+
+.dark :is(.mce-menubar, .mce-window-head, .mce-window-body .mce-btn, .mce-foot .mce-btn, .mce-tab) {
+    border-color: var(--border);
+}
+
+.dark :is(.mce-btn, .mce-btn:hover, .mce-btn:active, .mce-btn:focus) {
+    background: transparent;
+}
+
+.dark :is(.mce-btn:hover, .mce-btn:focus, .mce-menubar .mce-menubtn:hover, .mce-menubar .mce-menubtn:focus, .mce-menubar .mce-menubtn.mce-active, .mce-splitbtn.mce-opened),
+.dark :is(.mce-menu-item:hover, .mce-menu-item:focus, .mce-menu-item.mce-selected, .mce-btn-flat:hover, .mce-btn-flat:focus) {
+    background: var(--secondary);
+    border-color: var(--border);
+}
+
+.dark :is(.mce-btn.mce-active, .mce-btn.mce-active:hover, .mce-btn.mce-active:focus, .mce-btn.mce-active:active, .mce-menu-item.mce-active.mce-menu-item-normal) {
+    background: var(--accent);
+}
+
+.dark :is(.mce-btn.mce-active, .mce-menu-item.mce-active.mce-menu-item-normal) :is(*, button, .mce-ico) {
+    color: var(--accent-foreground);
+}
+
+.dark .mce-btn.mce-primary:is(*, :hover, :focus, :active) {
+    background: var(--primary);
+}
+
+.dark .mce-btn.mce-primary :is(*, button, .mce-txt) {
+    color: var(--primary-foreground);
+}
+
+.dark :is(.mce-textbox, .mce-selectbox, .mce-combobox input, .mce-combobox .mce-btn, i.mce-i-checkbox) {
+    background: var(--card);
+    border-color: var(--input);
+    color: var(--foreground);
+}
+
+.dark .mce-container a {
+    color: var(--primary);
+}

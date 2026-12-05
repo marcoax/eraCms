@@ -1,0 +1,35 @@
+/* Default menu: pill items on desktop, a card with accordions on phones. */
+
+@layer components {
+    .nav-default-link {
+        @apply flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 border-b border-ink-100 py-4 font-mono text-sm tracking-[.06em] text-surface-inverse uppercase no-underline hover:text-accent md:w-auto md:rounded-pill md:border-0 md:px-4 md:py-3 md:text-[13px];
+    }
+
+    .nav-item-featured .nav-default-link {
+        @apply text-accent md:bg-accent md:text-white md:hover:bg-primary md:hover:text-white;
+    }
+
+    .nav-default-link.active {
+        @apply text-accent;
+    }
+
+    .nav-default-link[aria-expanded='true'] {
+        @apply md:bg-surface-inverse md:text-surface-inverse-foreground;
+    }
+
+    .nav-default-sign {
+        @apply text-ink-400 group-aria-expanded:text-current;
+    }
+
+    .nav-default-panel {
+        @apply z-50 border-b border-ink-100 py-1.5 pl-3 md:absolute md:top-full md:left-1/2 md:mt-1 md:w-[min(900px,calc(100vw-48px))] md:-translate-x-1/2 md:rounded-card md:border-0 md:bg-surface md:p-8 md:pb-6 md:shadow-menu;
+    }
+
+    .nav-default-panel .nav-link-dropdown {
+        @apply flex min-h-11 items-center justify-between py-2.5 text-[15px] text-ink-750 no-underline hover:text-accent md:border-b md:border-ink-100 md:py-3 md:text-[17px] md:font-medium md:text-surface-inverse;
+    }
+
+    .nav-default-panel .nav-link-dropdown.active {
+        @apply text-accent;
+    }
+}

@@ -1,0 +1,62 @@
+# =============================================================================
+#  eraCms · Composer Dependency Security Gate
+#  Location: .github/workflows/composer-security.yml
+#
+#  Purpose: blocks a PR when Composer dependencies contain malware, security
+#  advisories or abandoned packages. Rules come from config.policy in
+#  composer.json.
+#
+#  It covers dependency security only. Code analysis and repository posture are
+#  separate layers.
+# =============================================================================
+
+name: Composer Security
+
+on:
+  pull_request:
+    branches: [main]
+    paths:                  # only when the PR changes dependencies
+      - 'composer.json'
+      - 'composer.lock'
+  schedule:
+    - cron: '17 6 * * 1'      # every Monday: catches new advisories on existing dependencies
+  workflow_dispatch:        # manual run from the Actions tab
+
+permissions:
+  contents: read            # least privilege: read the code only
+
+jobs:
+  composer-audit:
+    name: Dependencies · validate & audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.5
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          tools: composer:2.11    # Matches the lockfile policy hash format.
+
+      # No --strict: style warnings must not block.
+      - name: Validate composer.json
+        run: composer validate --no-check-publish
+
+      - name: Cache Composer vendor
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+
+      # Install already blocks malware on the lockfile (block-scope: all).
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      # The actual gate: reads config.policy (malware and advisories fail).
+      # --abandoned=fail is stricter than local runs, where an abandoned package
+      # is only reported.
+      - name: Composer audit
+        run: composer audit --abandoned=fail

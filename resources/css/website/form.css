@@ -1,0 +1,29 @@
+/* form */
+form {
+    @apply space-y-4 gap-x-4;
+}
+
+.form-control {
+    @apply w-full p-2 border rounded-md focus:outline-none focus:ring-1 focus:ring-gray-400;
+}
+
+.form-control-square {
+    @apply w-full p-2 border  focus:outline-none focus:ring-1 focus:ring-gray-600;
+}
+
+select, textarea {
+    @apply w-full px-3 border rounded-md focus:outline-none focus:ring-1 focus:ring-gray-400 sm:text-sm;
+    padding: 10px;
+}
+
+.input-group {
+    @apply flex items-stretch;
+}
+
+.input-group > .form-control {
+    @apply min-w-0 flex-1 rounded-e-none;
+}
+
+.input-group-text {
+    @apply flex items-center px-3 border border-s-0 rounded-e-md bg-white;
+}
