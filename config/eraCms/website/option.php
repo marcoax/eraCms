@@ -5,7 +5,7 @@ return [
         'name' => 'eraCms',
         'legal' => 'eraCms Framework',
         'address' => '8 eraCms Street',
-        'locality' => 'Bergamo - Italy',
+        'locality' => '  city -  EU ',
         'lat' => '45.612310',
         'lng' => '9.694187',
         'phone' => '+39 ',
@@ -20,6 +20,8 @@ return [
     'navigation' => [
         // Pages whose menu entry stands out as a call to action.
         'featured_page_ids' => [28],
+        // Show the "Site" and "Support" link columns in the footer.
+        'footer_menus' => true,
     ],
     // PHP date format of the dates shown on the site (news, courses).
     'date_format' => 'd.m.Y',
