@@ -25,7 +25,7 @@ class CreateSettingsTable extends Migration
             $table->string('description', 255)->nullable();
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();
-            $table->string('domain', 255)->nullable();
+            $table->string('domain', 255);
             $table->timestamps();
         });
     }

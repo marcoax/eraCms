@@ -4,9 +4,11 @@ namespace App\View\Components\Ui;
 
 use App\eraCms\Admin\Dictionary\SearchFieldType;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\View\Component;
 use Illuminate\View\View;
+use InvalidArgumentException;
 
 /**
  * This class is used to build a dropdown input for the search section of 'model list'.
@@ -31,7 +33,7 @@ class Selectable extends Component
      * @param  $fieldConfig  ==> the searchable field configuration
      * @param  $selected  ==> the submitted value of the field
      */
-    public function __construct($name, public Collection $fieldConfig, ?string $selected = null)
+    public function __construct($name, public Collection $fieldConfig, ?string $selected = null, private ?Model $sectionModel = null)
     {
         $this->name = $name;
         $this->selected = $selected;
@@ -78,6 +80,10 @@ class Selectable extends Component
     public function items()
     {
 
+        if ($this->fieldConfig->get('type') == 'select' && $this->fieldConfig->get('options_from') === 'distinct') {
+            return $this->distinctColumnOptions();
+        }
+
         if ($this->fieldConfig->get('type') == 'select') {
             return $this->fieldConfig->get('select_data');
         }
@@ -99,5 +105,25 @@ class Selectable extends Component
             ->when($has, fn (Builder $query, string $relation): Builder => $query->has($relation))
             ->orderby($orderField, $order)
             ->get();
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function distinctColumnOptions(): array
+    {
+        if ($this->sectionModel === null) {
+            throw new InvalidArgumentException('A distinct search field needs the section model.');
+        }
+
+        $column = (string) ($this->fieldConfig->get('field') ?: $this->name);
+        $values = $this->sectionModel->newQuery()
+            ->whereNotNull($column)
+            ->where($column, '!=', '')
+            ->distinct()
+            ->orderBy($column)
+            ->pluck($column);
+
+        return $values->mapWithKeys(fn (mixed $value): array => [(string) $value => (string) $value])->all();
     }
 }
