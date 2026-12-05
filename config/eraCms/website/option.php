@@ -5,7 +5,7 @@ return [
         'name' => 'eraCms',
         'legal' => 'eraCms Framework',
         'address' => '8 eraCms Street',
-        'locality' => 'Bergamo - Italy',
+        'locality' => '  city -  EU ',
         'lat' => '45.612310',
         'lng' => '9.694187',
         'phone' => '+39 ',
