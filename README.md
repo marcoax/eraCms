@@ -1,6 +1,8 @@
 # eraCms
 
-eraCms is an open-source CMS for building multilingual websites with Laravel 13. Manage pages, content blocks, news, translations, and media from one administration panel.
+eraCms is an open-source CMS for building multilingual websites with Laravel 13. Manage pages, content blocks, news, translations, and media from one admin panel.
+
+Enable a simple online store with a product catalogue, cart, and checkout. Configure AI features to suggest SEO titles and descriptions and help revise text. A local Model Context Protocol (MCP) server gives development tools access to eraCms configuration.
 
 ![eraCms sample website home page](docs/eracms-home.png)
 
@@ -30,6 +32,7 @@ Have an empty MySQL database or credentials that can create one. Leave `.env` ab
 - **Capabilities:** turn the Store, Reserved Area, newsletter, contact form, and User API on or off per installation.
 - **Admin Sections:** configure fields, actions, and roles per section. Scaffold new sections with the [generator](docs/module-generator.md).
 - **Store:** product catalogue, variants, price rules, cart, and checkout.
+- **AI-assisted editing:** suggest SEO titles and descriptions, revise text, and generate placeholder content with a configured AI provider.
 - **API and MCP:** separate User and Admin APIs, generated Admin API docs, and a local eraCms MCP server for development tools.
 
 ## Demo
