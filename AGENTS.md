@@ -21,6 +21,22 @@ Laravel CMS with a Vue 3 frontend and Domain-Driven Design. Application namespac
 
 All repository documentation is written in English, tersely, regardless of conversation language.
 
+## Agent skills
+
+Configuration for the engineering skills from `mattpocock/skills`. Agents without them can still use the issue tracker notes.
+
+### Issue tracker
+
+GitHub Issues on `marcoax/eraCms`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` plus `docs/adr/`. See `docs/agents/domain.md`.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 
