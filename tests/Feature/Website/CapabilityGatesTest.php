@@ -302,7 +302,7 @@ class CapabilityGatesTest extends TestCase
     private function renderNavbar(NavigationMenuType $type): string
     {
         Cache::store('file')->flush();
-        Setting::create(['key' => 'MENU_TYPE', 'value' => $type->value]);
+        Setting::create(['domain' => 'website', 'key' => 'MENU_TYPE', 'value' => $type->value]);
         Cache::store('file')->flush();
 
         return (string) $this->blade('<x-website.partials.navbar :article="$article" />', ['article' => null]);

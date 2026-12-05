@@ -23,7 +23,7 @@ class SlideMenuNavigationTest extends TestCase
         parent::setUp();
 
         Cache::store('file')->flush();
-        Setting::create(['key' => 'MENU_TYPE', 'value' => NavigationMenuType::Slide->value]);
+        Setting::create(['domain' => 'website', 'key' => 'MENU_TYPE', 'value' => NavigationMenuType::Slide->value]);
         Cache::store('file')->flush();
     }
 

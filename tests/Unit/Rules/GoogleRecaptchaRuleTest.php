@@ -33,6 +33,7 @@ class GoogleRecaptchaRuleTest extends TestCase
     public function recaptcha_alias_rejects_a_missing_token_when_captcha_is_enabled(): void
     {
         Setting::query()->create([
+            'domain' => 'captcha',
             'key' => 'captcha_site',
             'value' => 1,
         ]);
@@ -49,6 +50,7 @@ class GoogleRecaptchaRuleTest extends TestCase
     public function recaptcha_alias_rejects_an_empty_token_when_captcha_is_enabled(): void
     {
         Setting::query()->create([
+            'domain' => 'captcha',
             'key' => 'captcha_site',
             'value' => 1,
         ]);
