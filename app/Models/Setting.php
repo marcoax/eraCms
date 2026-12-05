@@ -34,7 +34,8 @@ class Setting extends Model implements ClearsCache, HasFieldSpec
     {
         return new DataTypeFactory(fieldspec: $this->fieldspec)
             ->addId()
-            ->add(key: 'domain', dataType : new InputObject)
+            ->add(key: 'domain', dataType : new InputObject(required: true))
+            ->addValidation(key: 'domain', validationRules: ['required'])
             ->add(key: 'key', dataType : new InputObject(required: true))
             ->addValidation(key: 'key', validationRules: ['is_unique'])
             ->add(key: 'value', dataType : new InputObject(required: true))

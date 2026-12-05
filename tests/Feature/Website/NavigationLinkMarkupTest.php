@@ -126,7 +126,7 @@ class NavigationLinkMarkupTest extends TestCase
 
     private function givenMenuType(NavigationMenuType $type): void
     {
-        Setting::create(['key' => 'MENU_TYPE', 'value' => $type->value]);
+        Setting::create(['domain' => 'website', 'key' => 'MENU_TYPE', 'value' => $type->value]);
         Cache::store('file')->flush();
     }
 

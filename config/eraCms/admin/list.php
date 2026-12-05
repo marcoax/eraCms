@@ -1838,12 +1838,21 @@ return [
 
             'field' => [
                 'id' => ['type' => 'text', 'field' => 'id', 'orderable' => true],
-                'domain' => ['type' => 'text', 'field' => 'domain', 'orderable' => true],
+                'domain' => ['type' => 'editable', 'field' => 'domain', 'orderable' => true],
                 'key' => ['type' => 'text', 'field' => 'key', 'orderable' => true],
                 'value' => ['type' => 'editable', 'field' => 'value', 'orderable' => true],
                 'description' => ['type' => 'editable', 'field' => 'description', 'orderable' => true],
                 'created_at' => ['type' => 'date', 'field' => 'created_at', 'orderable' => true],
                 'updated_at' => ['type' => 'date', 'field' => 'updated_at', 'orderable' => true],
+            ],
+            'field_searchable' => [
+                'domain' => [
+                    'label' => 'domain',
+                    'type' => 'select',
+                    'field' => 'domain',
+                    'options_from' => 'distinct',
+                    'mode' => 'strict',
+                ],
             ],
 
             'orderBy' => 'key',

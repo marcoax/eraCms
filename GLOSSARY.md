@@ -52,6 +52,10 @@ _Avoid_: Separator, group by separator, section marker
 A field of an Admin Section form whose value the operator can have produced on request — a code or a password — instead of typing it. What is produced, its kind and its length, is fixed by the section, never chosen by the operator, who supplies at most a prefix. It is offered only where the section declares the field, and only to an operator who holds a role on that section.
 _Avoid_: Generator input, code field, token field
 
+**Setting Domain**:
+The functional area a setting belongs to, such as `website`, `privacy` or `newsletter`; every setting has exactly one. It names a purpose, not a vendor, and is free text rather than a fixed list. It is unrelated to a Domain, the named lookup list whose entries feed selectable values.
+_Avoid_: Setting group, setting category, Domain (alone)
+
 **SEO Completion**:
 The completeness of a locale's explicitly supplied SEO title and description: Complete when both are filled, Incomplete when only one is filled, Missing when neither is filled. Content fallbacks and recommended-length warnings do not change SEO Completion, while search-engine exclusion and publication are separate choices.
 _Avoid_: Translation completeness, SEO score

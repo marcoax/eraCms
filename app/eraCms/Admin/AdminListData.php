@@ -113,13 +113,14 @@ final readonly class AdminListData
             $placeholder = trans('admin.label.'.($field['label'] ?? $key));
 
             if (in_array($type, [SearchFieldType::SELECT, SearchFieldType::NULL_CHECK, SearchFieldType::RELATION], true)) {
-                $select = new Selectable($key, collect($field), $value);
+                $select = new Selectable($key, collect($field), $value, getAdminModelFromString($this->section->modelName()));
                 $enhanced = (bool) preg_match('/(?:^|\s)(?:selectize|selectizemulti|suggest-remote)(?:\s|$)/', $select->class);
                 $placeholder = $select->placeholder();
+                $literal = ($field['options_from'] ?? null) === 'distinct';
                 foreach ($select->items() as $optionKey => $option) {
                     $static = $type !== SearchFieldType::RELATION;
                     $label = $static ? (string) $option : (string) $option->{$select->caption};
-                    $options[] = ['value' => (string) ($static ? $optionKey : $option->{$select->value}), 'label' => $static && Lang::has('admin.label.'.$label) ? trans('admin.label.'.$label) : $label];
+                    $options[] = ['value' => (string) ($static ? $optionKey : $option->{$select->value}), 'label' => $static && ! $literal && Lang::has('admin.label.'.$label) ? trans('admin.label.'.$label) : $label];
                 }
             } elseif ($type === SearchFieldType::SUGGEST) {
                 $selected = new Suggestable($key, $this->section->section, collect($field), $value)->selectedOption();
