@@ -114,5 +114,4 @@ composer-dev.json
 /docs/architecture/
 /.ai/mcp/mcp.json
 /.htaccess_*
-/docs/agents/
 /skills-lock.json
