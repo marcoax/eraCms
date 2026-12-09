@@ -46,3 +46,6 @@ The installer loads a sample site in English and Italian. Run it locally with th
 ## License
 
 eraCms is available under the [MIT License](LICENSE). The repository also ships TinyMCE 4.7.9 under the LGPL and uses Nette dependencies available under BSD-3-Clause. See [third-party licenses](THIRD-PARTY-NOTICES.md) before redistributing eraCms or its assets.
+
+
+[![M8ven Verified](https://m8ven.ai/badge/mcp/marcoax-eracms-gk7tgj?variant=verified&v=502520acb01deccf8920d79fc62e7360)](https://m8ven.ai/mcp/marcoax-eracms-gk7tgj?s=readme)
