@@ -4,6 +4,7 @@ namespace App\eraCms\Domain\Store\Shipping\Resources;
 
 use App\Models\Cart;
 use App\Models\ShipmentMethod;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -19,7 +20,7 @@ class ShippingMethodResource extends JsonResource
     /**
      * @return array<string, mixed>
      */
-    public function toArray($request): array
+    public function toArray(Request $request): array
     {
         $rate = $this->cart->shippingRateFor($this->resource);
 

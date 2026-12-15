@@ -35,7 +35,7 @@
     "magutti/magutti-spatial": "^7.0",
     "mcamara/laravel-localization": "^2.0",
     "nesbot/carbon": "^3.0",
-    "predis/predis": "^2.2",
+    "predis/predis": "^3.8",
     "pusher/pusher-php-server": "^7.2",
     "srmklive/paypal": "^3.1"
   },

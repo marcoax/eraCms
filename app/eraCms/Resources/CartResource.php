@@ -4,6 +4,7 @@ namespace App\eraCms\Resources;
 
 use App\eraCms\Domain\Store\StoreHelper;
 use App\Models\Cart;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -13,7 +14,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class CartResource extends JsonResource
 {
-    public function toArray($request): array
+    public function toArray(Request $request): array
     {
         $quote = $this->quote();
 
