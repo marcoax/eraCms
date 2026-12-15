@@ -83,7 +83,7 @@ final class AdminListCellProjection
             ListFieldType::TEXT, ListFieldType::STRING, ListFieldType::INTEGER, ListFieldType::GROUP_BY_SEPARATOR => $this->textContent($article, $field),
         };
 
-        return $this->standardCell($column, $mobile, ...$content, edit: $this->edit($article, $field, $type, $source));
+        return $this->standardCell($column, $mobile, ...[...$content, 'edit' => $this->edit($article, $field, $type, $source)]);
     }
 
     /**
