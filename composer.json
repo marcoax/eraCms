@@ -146,7 +146,8 @@
     "policy": {
         "malware":    { "block": true, "block-scope": "all", "audit": "fail" },
         "advisories": { "block": true, "audit": "fail" },
-        "abandoned":  { "block": false, "audit": "report" }
+        "abandoned":  { "block": false, "audit": "report" },
+        "cooldown":   { "period": "2 days" }
       }
 
   },
