@@ -1,7 +1,13 @@
 # Customising AI-generated Placeholder Content
 
-How an installer shapes what the `ai` driver of the Placeholder Content form button writes
-, and what it cannot do yet.
+How an installer shapes what the `ai` driver of the Placeholder Content form button writes,
+and what it cannot do yet.
+
+The default driver is `local`, which uses a pool of ready texts and none of what follows. To use the
+model, set `ERACMS_PLACEHOLDER_CONTENT_DRIVER=ai` and the API key of the provider
+(`OPENCODE_API_KEY` by default); without the key the form button is hidden. The
+`admin:placeholder_content` Setting must be on and the section needs a `placeholder_content` entry
+in `config/eraCms/admin/list.php`.
 
 ## What the model receives
 
@@ -77,8 +83,9 @@ says more than `Pages`, but the title is also the label the admin shows for the 
 - a text does not start with the marker;
 - a short text is longer than its limit, or a long one has more than twice the words of its size.
 
-Markup other than `<p>` in an HTML field, and any markup elsewhere, is removed. An instruction
-that asks for headings, lists, or texts without the marker therefore breaks every generation.
+An instruction that asks for texts without the marker therefore breaks every generation. Markup
+other than `<p>` in an HTML field, and any markup elsewhere, is removed: asking for headings or
+lists only loses them.
 
 ## What is not possible yet
 

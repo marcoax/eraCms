@@ -1,6 +1,6 @@
 # Admin Section generator
 
-`php artisan eracms:make-module` generates a new Admin Section, with the model and everything it needs, from a JSON spec. The command keeps its historical name; what it produces is an Admin Section, as defined in [GLOSSARY.md](../GLOSSARY.md). Output is deterministic: every file comes from the stubs in `stubs/eracms/`. The `eracms-admin-module` skill drives the same command for coding agents.
+`php artisan eracms:make-module` generates a new Admin Section, with the model and everything it needs, from a JSON spec. The command keeps its historical name; what it produces is an Admin Section, as defined in [GLOSSARY.md](../GLOSSARY.md). Output is deterministic: every file comes from the stubs in `stubs/eracms/`. The `eracms-admin-module` skill drives the same command for coding agents, and the `admin_module_plan` tool of the local [MCP server](configuration.md#admin-api-and-mcp) returns the same plan, read-only, from the spec passed as arguments.
 
 ## Usage
 
@@ -13,7 +13,7 @@ php artisan test --compact tests/Feature/Admin/WorkshopAdminTest.php
 php artisan eracms:schema-parity                                     # MySQL only
 ```
 
-Keep the spec outside the repository. An invalid spec or a collision exits non-zero, lists every problem and changes no file.
+Keep the spec outside the repository. An invalid spec or a collision exits non-zero, lists every problem and changes no file. `--json` prints the plan as JSON; without `--dry-run` it still generates.
 
 ## Spec
 
@@ -42,11 +42,11 @@ Keep the spec outside the repository. An invalid spec or a collision exits non-z
 | `roles` | yes | Non-empty list of admin roles |
 | `labels` | yes | `it` and `en` |
 | `fields` | yes | `name` (snake_case), `type`, optional `required`, `nullable` (defaults to `!required`; always true for `image` and `publicationDate`, where `required` governs only the form), `label` (`{"it": ..., "en": ...}`), type options |
-| `section` | no | Dashboard Group, default `cms`; a new one is declared under `groups` in `list.php` |
+| `section` | no | Dashboard Group, default `cms`; a new one must first be declared under `groups` in `list.php` |
 | `builder` | no | `true` generates `app/eraCms/Builders/<Entity>Builder.php`; default `EraCmsBuilder`; implied by a `publicationDate` field |
 | `order_by` | no | `{"field": "...", "direction": "asc\|desc"}`, default `id DESC`; must name a field |
 
-Rejected: declaring `is_active`, `id` or timestamps (always generated); control characters in any string; `{{` or `}}` in labels; a relation name matching a method of `Model`, `HasFactory` or `HasFieldSpec`, or of `Mediable` when the spec has an `image` field; the `domain` option on a relation to a model other than `Domain`; two fields resolving to the same column; an `image` field not named `image`, a `publicationDate` field not named `published_at`, or either with a false `nullable` (`false`, `0`, `"0"`).
+Rejected: declaring `is_active`, `id` or timestamps (always generated); unknown keys; control characters in any string; `{{`, `}}`, `<` or `>` in labels; a relation name ending in `_id` (the column gets the suffix) or matching a method of `Model`, `HasFactory` or `HasFieldSpec`, or of `Mediable` when the spec has an `image` field; the `domain` option on a relation to a model other than `Domain`; a related model that does not use `HasFactory`, or whose table is not in `db/era_install.sql`; two fields resolving to the same column; an `image` field not named `image`, a `publicationDate` field not named `published_at`, or either with a false `nullable` (`false`, `0`, `"0"`).
 
 ## Field types
 
@@ -56,7 +56,7 @@ Rejected: declaring `is_active`, `id` or timestamps (always generated); control 
 | `text` | `text` | `TextAreaObject` | |
 | `html` | `text` | `WysiwygObject` | |
 | `integer` | `integer` | `NumberObject` (`integer` rule) | |
-| `decimal` | `decimal` | `NumberObject` (`decimal` + range from precision) | `precision`, `scale` |
+| `decimal` | `decimal` | `NumberObject` (`decimal` + range from precision) | `precision`, `scale` (both required) |
 | `boolean` | `boolean` | `CheckBoxObject` | |
 | `date` | `date` | `DatePickerObject` (`d-m-Y`) | |
 | `datetime` | `dateTime` | `DatePickerObject` (`d-m-Y H:i`) | |
@@ -64,7 +64,9 @@ Rejected: declaring `is_active`, `id` or timestamps (always generated); control 
 | `email` | `string` | `EmailObject` | |
 | `image` | `image_media_id` → `media`, nullable, `ON DELETE SET NULL` | `FileManagerObject` (`collection: 'images'`) | |
 | `document` | `string` | `MediaDocUploadObject` | |
-| `belongsTo` | `<name>_id` + foreign key | `RelationObject::category()` for `Category`, `RelationObject::domain()` with `domain`, else `RelationObject` | `model` (in `App\Models`), `domain` (only with `model: Domain`) |
+| `belongsTo` | `<name>_id` + foreign key | `RelationObject::category()` for `Category`, `RelationObject::domain()` with `domain`, else `RelationObject` | `model` (required, in `App\Models`), `domain` (only with `model: Domain`) |
+
+The admin list shows every field except `text`, `html` and `document`; a `belongsTo` column shows the related `title`. The first `string` or `email` field becomes a text filter.
 
 `belongsTo` reads the related key type from `db/era_install.sql`: `bigint` → `foreignId()->constrained('<table>')`, `int unsigned` → `unsignedInteger` + `foreign()`.
 
@@ -98,7 +100,7 @@ Shared with News and Courses:
 
 Names: table = snake plural (`lesson_plans`); Admin Section and label key = `strtolower(Str::plural(Entity))` (`lessonplans`), as `AdminUrl::to()` and `AdminSectionConfig::label()` expect.
 
-Section defaults: `edit`, `create`, `delete` on; `copy`, `export`, `selectable`, `preview` off; no media, SEO or block panels; sidebar `home: true`; top bar `show: true`, `action: ['add']`; no template; AI features off.
+Section defaults: `edit`, `create`, `delete` on; `copy`, `export`, `selectable`, `preview`, `view` off; no media, SEO or block panels; sidebar `home: true`; top bar `show: true`, `action: ['add']`; no template; AI features off.
 
 Existing entries are never reordered. After writing, the command runs `php -l` on generated PHP and reloads the config. If a write or check fails, it restores the shared files, deletes the created ones and reports any path it could not roll back.
 
@@ -108,7 +110,7 @@ Translatable fields, slug, SEO fields, many-to-many relations (tags), `sort`, da
 
 ## Discarding a generated Admin Section
 
-Generated migrations have no `down()`. With an `image` field, first remove the module's `'<table>' => 'image_media_id'` entry from `Media::COVER_IMAGE_REFERENCES` in `app/Models/Media.php` (leave the other entries): `Media::canBeDeleted()` queries every listed table. Then drop the table by hand and run:
+Generated migrations have no `down()`. Drop the table by hand if it was migrated. With an `image` field, also remove the `'<table>' => 'image_media_id'` entry from `Media::COVER_IMAGE_REFERENCES` in `app/Models/Media.php`: the commands below do not restore that file. Then, with no other uncommitted work under `config`, `db` or `resources`, run:
 
 ```bash
 git checkout -- config db resources

@@ -193,13 +193,12 @@ relationship may not share a name.</p>
 </div>
 
 <div class="note">
-  <strong>Automatic eager loading does not cover this path.</strong>
-  <code>JsonApiResource</code> calls <code>loadMissing()</code> <em>per resource instance</em>
-  (<code>Illuminate/Http/Resources/JsonApi/Concerns/ResolvesJsonApiElements.php:204</code>), a direct load
-  that never reaches the autoloader — which fires on relation <em>access</em> and batches across the
-  collection. Measured on <code>projects</code> with <code>Model::automaticallyEagerLoadRelationships()</code>
-  enabled: 10 records with <code>?include=tags</code> cost <strong>23 queries</strong> against 3 without the
-  include. Still unverified: whether nested includes (<code>?include=tags.x</code>) are batched.
+  <strong>The framework also batches requested includes.</strong>
+  In the installed Laravel (13.49), a JSON:API collection loads the requested relationships it finds
+  missing, nested ones included, for all its records at once
+  (<code>AnonymousResourceCollection::loadMissingRequestedRelationships()</code>). The query count can
+  therefore stay flat without the controller's eager loads: R19 and R38 still apply, but a flat count does
+  not prove they are followed. A relation read per record outside the requested includes is not batched.
 </div>
 
 <p>
@@ -248,8 +247,8 @@ relationship may not share a name.</p>
 </table>
 </div>
 <p class="meta">
-  Ordering adopted: <code>sort, id</code> for projects, faqs, articles, links, metrics and
-  locations, carried by the <code>publicListing()</code> scope; <code>published_at DESC, id DESC</code> for news; <code>date_start ASC, id ASC</code> for
+  Ordering adopted: <code>sort, id</code> for projects, faqs, articles, links, metrics,
+  locations and products, carried by the <code>publicListing()</code> scope; <code>published_at DESC, id DESC</code> for news; <code>date_start ASC, id ASC</code> for
   courses, because a calendar of what is still to come reads forwards.
 </p>
 
@@ -304,7 +303,8 @@ relationship may not share a name.</p>
   <li><strong>Migrations and <code>db/era_install.sql</code> are two sources for one schema.</strong>
       The dump is canonical — <code>eracms:install</code> imports it — but the test suite builds its
       database from the migrations, so a divergence surfaces as a broken test, not a broken install.
-      Nothing verifies the alignment automatically.</li>
+      <code>php artisan eracms:schema-parity</code> compares the two on MySQL; run it by hand after a schema change,
+      since no automatic check does.</li>
 </ul>
 
 <h2>9 · Declared deviations</h2>
@@ -325,19 +325,16 @@ relationship may not share a name.</p>
 
 <h2>10 · Known debts</h2>
 <ul>
-  <li><code>media_translations.alt</code> is missing from the migrations: on a clean install <code>MediaResource.attributes.alt</code> is always null and cannot be written.</li>
   <li>Image data in the dump is inconsistent; do not use the current dump as evidence that the <code>imageMedia</code> relation works.</li>
   <li><code>Media::$with = ['translations', 'media_category']</code> breaks R17; removing it reaches the admin file manager.</li>
-  <li><code>translatable.locales</code> does not match <code>app.locales</code>. Inert today with <code>use_fallback = false</code>, active the moment the fallback is switched on.</li>
   <li>Thumbnails are generated inline: <code>era_image_url()</code> creates the variant on first call inside the request, so a cold-cache index of 10 records pays up to 10 synchronous transformations.</li>
   <li>The thumbnail carries no <code>alt</code>: the text alternative lives on <code>MediaResource</code>, reachable only with <code>?include=imageMedia</code>. That is the accessibility cost of the R12b exception.</li>
   <li>PHPStan's error count is not stable between a cold and a warm result cache. Run <code>vendor/bin/phpstan clear-result-cache</code> before comparing revisions, and compare against the merge base rather than a remembered number.</li>
-  <li>PHPStan cannot see model scopes through a custom builder, so <code>translatedContent()</code> is baselined on <code>EraCmsBuilder</code> and <code>NewsBuilder</code>. A class-level <code>@method</code> annotation resolves it if the baseline becomes a nuisance.</li>
-  <li><code>ArticleResource</code> defines <code>toArray()</code> instead of <code>toAttributes()</code> — it works because <code>JsonApiResource</code> falls back to it — and exposes <code>parent_id</code>, which R12 wants as a relationship.</li>
+  <li><code>ArticleResource</code> exposes <code>parent_id</code>, which R12 wants as a relationship.</li>
   <li><code>products</code> serves <code>upc</code>, <code>is_promo</code>, <code>available_for_order</code>, <code>available_at</code> and <code>replaced_code</code>, which have no column on <code>products</code> (only on <code>product_variants</code>, or nowhere): always <code>null</code>. They are in the whitelist because the legacy detail served them.</li>
   <li>Columns nothing can write, the shape of the <code>Project.video</code> typo: <code>links.description</code> and <code>metrics.image</code> are in neither <code>$fillable</code> nor the admin form. Both stay out of the contract.</li>
-  <li><code>Location::parents()</code> and <code>countries()</code> derive <code>parents_id</code> and <code>country_id</code>; the columns are <code>parent_id</code> and <code>country_code</code>. <code>locations</code> is served as a leaf until they are fixed.</li>
-  <li><code>trans('routes.location')</code> is in neither language file, so <code>getPermalink()</code> returns the literal <code>/en/routes.location</code>. <code>locations</code> serves <code>slug</code> and no <code>permalink</code>.</li>
+  <li><code>Location::parents()</code> and <code>countries()</code> derive <code>parents_id</code> and <code>countries_id</code>; the columns are <code>parent_id</code> and <code>country_code</code>. <code>locations</code> is served as a leaf until they are fixed.</li>
+  <li><code>Location::getPermalink()</code> builds <code>/{locale}/shop/{slug}</code> from the <code>shop</code> route pattern, but the website registers no route for it. <code>locations</code> serves <code>slug</code> and no <code>permalink</code>.</li>
 </ul>
 
 <h2>10b · What is implemented today</h2>
@@ -381,7 +378,7 @@ relationship may not share a name.</p>
   <li><strong>Implement the Resource.</strong> <code>toAttributes(Request $request): array</code>, approved relationships mapped to Resource classes, included resources as leaves.</li>
   <li><strong>Align the controller.</strong> Same scope on <code>index</code> and <code>show</code>, <code>findOrFail()</code>, deterministic ordering (R39), eager loading from <code>includesFor()</code> (R38), <code>additional(['meta' =&gt; ...])</code>.</li>
   <li><strong>Clean the PHPStan baseline surgically.</strong> A <code>@mixin</code> docblock resolves properties that were unknown before, orphaning baseline entries as <code>ignore.unmatched (non-ignorable)</code>. Remove only those your change orphaned — regenerating the file absorbs unrelated drift invisibly.</li>
-  <li><strong>Hook the type into the cross-resource data providers</strong> (<code>PubAttributeTest</code>, <code>LocaleMetaTest</code>). A type absent from the provider is not covered by the cross-cutting rules, however rich its own suite is.</li>
+  <li><strong>Hook the type into the cross-resource data providers</strong> (<code>IsActiveAttributeTest</code>, <code>LocaleMetaTest</code>). A type absent from the provider is not covered by the cross-cutting rules, however rich its own suite is.</li>
   <li><strong>Verify the error paths.</strong> 401, 404 by id, 404 by route, 422 where applicable, 500; language and content type; confirm the legacy RPC endpoints stay legacy.</li>
   <li><strong>Measure queries and radius.</strong> No N+1, no relation paid for without an include, no neighbouring endpoint changed without a test.</li>
   <li><strong>Align migrations and <code>db/era_install.sql</code></strong> when the schema moved.</li>
