@@ -3,11 +3,6 @@
     "laravel-boost": {
       "command": "php",
       "args": ["artisan", "boost:mcp"]
-    },
-    "newdebugbar": {
-      "type": "stdio",
-      "command": "php",
-      "args": ["artisan", "mcp:start", "newdebugbar"]
     }
   }
 }

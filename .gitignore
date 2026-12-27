@@ -93,7 +93,6 @@ composer-dev.json
 !/.vscode/mcp.json
 !/.vscode/settings.json
 /.reviews
-/storage/framework/newdebugbar
 
 /.env.demo
 /public/demo-media
