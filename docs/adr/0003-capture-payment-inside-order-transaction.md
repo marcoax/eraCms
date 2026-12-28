@@ -6,8 +6,8 @@ Accepted — 2026-10-03
 
 ## Context
 
-The PayPal return captured the payment first and placed the Order afterwards
-. Anything that made `CreateOrderAction` fail after the capture — a shipping
+The PayPal return captured the payment first and placed the Order afterwards.
+Anything that made `CreateOrderAction` fail after the capture — a shipping
 refusal, a database error — left the customer charged with no Order. The captured amount
 was never compared with the Checkout Quote either: a coupon spent between the creation of
 the PayPal order and the capture let the customer pay the discounted total while the Order

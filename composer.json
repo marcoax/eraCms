@@ -50,7 +50,6 @@
     "laravel/pint": "^1.21",
     "laravel/sail": "^1.26",
     "mockery/mockery": "^1.6",
-    "newdebugbar/newdebugbar": "dev-main",
     "nunomaduro/collision": "^8.1",
     "phpstan/phpstan": "^2.1",
     "phpunit/phpunit": "^12.0"
@@ -146,10 +145,11 @@
     "policy": {
         "malware":    { "block": true, "block-scope": "all", "audit": "fail" },
         "advisories": { "block": true, "audit": "fail" },
-        "abandoned":  { "block": false, "audit": "report" }
+        "abandoned":  { "block": false, "audit": "report" },
+        "cooldown":   { "period": "2 days" }
       }
 
   },
-  "minimum-stability": "dev",
+  "minimum-stability": "stable",
   "prefer-stable": true
 }

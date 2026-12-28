@@ -28,6 +28,12 @@ The default editorial guidance is in [`config/eraCms/admin/seo.md`](../config/er
 
 To work from the command line, use `php artisan seo:pages` to list content, `php artisan seo:page` to read source fields, and `php artisan seo:apply` to update an existing translation. Pass `--help` to see the required options. Read commands do not change content.
 
+## AI features
+
+SEO Suggestions, Text Revision, and Placeholder Content each need their Setting turned on in the administration (`admin:seo_suggestion`, `admin:text_revision`, `admin:placeholder_content`) and an entry in the Admin Section (`seo_suggestion`, `text_revision`, `placeholder_content`). Set the API key of the provider in `.env`, `OPENCODE_API_KEY` by default. Provider, model, and limits are in the matching files under [`config/eraCms/admin/`](../config/eraCms/admin/). Placeholder Content uses local texts unless its driver is `ai`: see [customising AI-generated Placeholder Content](placeholder-content-ai-customisation.md).
+
+All three send content to the configured provider when they use AI. Check its data terms first.
+
 ## Media uploads
 
 Set accepted extensions and limits in [`config/eraCms/media.php`](../config/eraCms/media.php). Run `php artisan doctor --only=media` after changing those settings.
@@ -36,7 +42,7 @@ Set accepted extensions and limits in [`config/eraCms/media.php`](../config/eraC
 
 From the admin, open **API tokens → API documentation** to view the generated Swagger UI. The `/api/admin/v1/openapi.json` and `/api/admin/v1/postman.json` endpoints accept the same operator bearer token and list only the sections and fields it can read. The Admin API is configured independently of the User API in [`config/eraCms/api/routes.php`](../config/eraCms/api/routes.php).
 
-For local MCP clients, use `php artisan mcp:start eracms`, as configured in [`.mcp.json`](../.mcp.json). This is a local development integration, not a public HTTP endpoint.
+For local MCP clients, use `php artisan mcp:start eracms`, as configured in [`.mcp.json`](../.mcp.json). Its read-only tools list and describe Admin Sections, check their configuration, list Capabilities, and [preview a generated Admin Section](module-generator.md). This is a local development integration, not a public HTTP endpoint.
 
 ## Email
 

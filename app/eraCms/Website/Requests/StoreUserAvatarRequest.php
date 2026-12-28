@@ -24,13 +24,13 @@ class StoreUserAvatarRequest extends FormRequest
 
     /**
      * FilePond posts the crop/resize metadata as a text field named `avatar` alongside the
-     * uploaded file. `Request::all()` merges input over files, so the metadata string would
-     * shadow the file and fail every file rule. Files must win here.
-     *
-     * @return array<string, mixed>
+     * uploaded file, and Laravel rejects a text value that collides with a file. The metadata
+     * is not used, so it is dropped when the file is there.
      */
-    public function validationData(): array
+    protected function prepareForValidation(): void
     {
-        return array_replace($this->all(), $this->allFiles());
+        if ($this->hasFile('avatar')) {
+            $this->getInputSource()->remove('avatar');
+        }
     }
 }

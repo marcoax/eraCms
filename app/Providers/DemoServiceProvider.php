@@ -54,7 +54,7 @@ class DemoServiceProvider extends ServiceProvider
             'services' => [], 'paypal' => [], 'app.asset_url' => null,
             'eraCms.admin.path.assets' => '',
             'eraCms.capabilities.store' => false,
-            'debugbar.enabled' => false, 'newdebugbar.enabled' => false,
+            'debugbar.enabled' => false,
         ]);
 
         // The existing installer reads mysql.database while Artisan registers its commands.

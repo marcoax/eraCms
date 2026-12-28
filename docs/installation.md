@@ -1,6 +1,6 @@
 # Installation
 
-Start with the [requirements and commands in the README](../README.md#quick-start). Use an empty MySQL database and a database account with access to it. Do not use a database that contains an existing site.
+Start with the [requirements and commands in the README](../README.md#quick-start). Use an empty MySQL database, or an account that can create one: on a fresh checkout the installer creates the database if it does not exist. Do not use a database that contains an existing site.
 
 ## Guided setup
 
